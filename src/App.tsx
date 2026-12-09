@@ -20,7 +20,7 @@ import BienvenidaView from './components/BienvenidaView';
 import NoticiasView, { NotaView } from './components/NoticiasView';
 import NotaForm from './components/NotaForm';
 import { Boton, SelectorIdioma, useImagen } from './components/ui';
-import { idioma, t, useIdioma } from './lib/idioma';
+import { cambiarIdioma, idioma, t, useIdioma } from './lib/idioma';
 
 type ItemNav = { id: Pantalla; label: string; Icono: typeof Radio };
 const NAV: ItemNav[] = [
@@ -188,6 +188,17 @@ export default function App() {
   /** Persona independiente aprobada por Akãhatã (sin organización). */
   const independiente = !sesion?.organizacion && sesion?.independiente === 'aprobada';
   const enLaRed = !!miOrg || independiente;
+
+  // Prueba del inglés: por ahora solo las administradoras ven el selector de idioma.
+  // El resto ve la app en castellano (sin borrar la elección guardada en el dispositivo).
+  useEffect(() => {
+    if (!listo) return;
+    if (revisora) {
+      try {
+        if (localStorage.getItem('idioma') === 'en') cambiarIdioma('en', false);
+      } catch { /* nada */ }
+    } else cambiarIdioma('es', false);
+  }, [listo, revisora]);
   const nav = NAV;
   const sinLeer = privados.filter((m) => m.para === sesion?.id && !m.leido).length;
   const organizacionesConLaMia =
@@ -417,10 +428,10 @@ export default function App() {
             onBorrarSesion={revisora ? (id) => ejecutar(() => datos.borrarSesionOrgano(id), 'Sesión borrada del calendario') : undefined}
           />
         ) : ruta.pantalla === 'cuenta' ? (<>
-          <div className="mb-4 flex items-center justify-between gap-3 rounded-lg bg-panel px-3.5 py-2.5 text-sm font-bold">
+          {revisora && <div className="mb-4 flex items-center justify-between gap-3 rounded-lg bg-panel px-3.5 py-2.5 text-sm font-bold">
             <span>Idioma · Language</span>
             <SelectorIdioma />
-          </div>
+          </div>}
           <CuentaView
             sesion={sesion}
             modoEjemplo={modoEjemplo}

@@ -1,4 +1,4 @@
-import { SelectorIdioma, SelloAkahata } from './ui';
+import { SelloAkahata } from './ui';
 import { t } from '../lib/idioma';
 import { CalendarDays, MessagesSquare, Network, Newspaper, PenLine } from 'lucide-react';
 import { Ingreso } from './CuentaView';
@@ -61,7 +61,6 @@ export default function BienvenidaView({ modoEjemplo, onVerOportunidades, enLaAp
         <div className="flex items-center gap-2.5">
           <img src={import.meta.env.BASE_URL + 'logo-marca.png'} alt="" className="size-14 rounded-full bg-white p-0.5" />
           <b className="text-[26px] font-black tracking-tight">Akãhatã</b>
-          {!enLaApp && <span className="ml-auto"><SelectorIdioma claro /></span>}
         </div>
         <div className="mt-6 mb-3 flex items-center gap-3">
           <img src={import.meta.env.BASE_URL + 'logo-sonar.svg'} alt="" className="size-16 flex-none rounded-2xl shadow-lg" />
