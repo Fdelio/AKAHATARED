@@ -28,10 +28,12 @@ export const idioma = () => actual;
 /** Código para fechas (toLocaleDateString). */
 export const localeFechas = () => (actual === 'en' ? 'en' : 'es');
 
-export function cambiarIdioma(i: Idioma) {
+/** guardar = false: cambia solo por ahora, sin tocar la elección guardada. */
+export function cambiarIdioma(i: Idioma, guardar = true) {
+  if (actual === i && !guardar) return;
   actual = i;
   try {
-    localStorage.setItem(CLAVE, i);
+    if (guardar) localStorage.setItem(CLAVE, i);
   } catch {
     /* sin almacenamiento: dura hasta cerrar la app */
   }
