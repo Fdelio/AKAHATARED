@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  TIPOS_APORTE, type EstadoPedido, type EstadoRevision, type IndependientePorRevisar, type Oportunidad, type Organizacion, type Noticia, type PedidoApoyo,
+  TIPOS_APORTE, type CuentaSinCompletar, type EstadoPedido, type EstadoRevision, type IndependientePorRevisar, type Oportunidad, type Organizacion, type Noticia, type PedidoApoyo,
   type SolicitudUnion,
 } from '../types';
 import { EtiquetaSistema } from './ui';
@@ -23,11 +23,13 @@ interface Props {
   /** Personas sin organización que piden entrar a la red. */
   independientes: IndependientePorRevisar[];
   onRevisarIndependiente: (id: string, aprobar: boolean) => void;
+  /** Cuentas que entraron pero no eligieron organización ni pidieron entrar solas. */
+  sinCompletar: CuentaSinCompletar[];
   onCargar: () => void;
   onEditar: (id: string) => void;
 }
 
-export default function RevisionView({ pendientes, orgsPendientes, pedidos, organizaciones, oportunidades, onPedido, solicitudes, onResponder, noticiasPendientes, onNuevaNota, onEditarNota, onRevisarNota, onRevisar, onAprobarOrg, independientes, onRevisarIndependiente, onCargar, onEditar }: Props) {
+export default function RevisionView({ pendientes, orgsPendientes, pedidos, organizaciones, oportunidades, onPedido, solicitudes, onResponder, noticiasPendientes, onNuevaNota, onEditarNota, onRevisarNota, onRevisar, onAprobarOrg, independientes, onRevisarIndependiente, sinCompletar, onCargar, onEditar }: Props) {
   const [verTodas, setVerTodas] = useState(false);
   const notas = verTodas ? noticiasPendientes : noticiasPendientes.slice(0, 8);
 
@@ -142,6 +144,27 @@ export default function RevisionView({ pendientes, orgsPendientes, pedidos, orga
                 <button className="rounded bg-magenta px-1.5 py-2.5 text-xs font-extrabold uppercase text-white" onClick={() => onRevisarIndependiente(p.id, true)}>Aprobar</button>
                 <button className="rounded border-2 border-line px-1.5 py-2 text-xs font-extrabold uppercase text-ink-soft" onClick={() => onRevisarIndependiente(p.id, false)}>Rechazar</button>
               </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {sinCompletar.length > 0 && (
+        <section className="flex flex-col gap-2.5">
+          <h3 className="m-0 text-[13px] font-extrabold uppercase tracking-wider text-naranja-dark">
+            Cuentas que no terminaron de registrarse ({sinCompletar.length})
+          </h3>
+          <p className="m-0 text-[13px] text-ink-soft">
+            Crearon su cuenta pero todavía no eligieron organización ni pidieron entrar como independientes, así que no aparecen en
+            la red. Pueden escribirles para ayudarlas a dar el último paso. El correo solo lo ve Akãhatã.
+          </p>
+          {sinCompletar.map((c) => (
+            <div key={c.id} className="flex flex-col gap-1 rounded-lg border border-line bg-tarjeta p-3 text-sm">
+              <a className="font-bold text-rosa" href={'mailto:' + c.email}>{c.email}</a>
+              <span className="text-[13px] text-ink-soft">
+                {'Cuenta creada el ' + new Date(c.creado_en).toLocaleDateString('es')}
+                {c.confirmada ? '' : ' · todavía no confirmó el correo'}
+              </span>
             </div>
           ))}
         </section>
