@@ -4,6 +4,7 @@ import * as datos from '../lib/datos';
 import { MessageCircle } from 'lucide-react';
 import { AvisoSeguridad, Iniciales } from './ui';
 import { localeFechas, t } from '../lib/idioma';
+import { PortadaIlustrada } from './PortadaNoticia';
 
 const TIPO: Record<Noticia['tipo'], string> = { noticia: 'Noticia', articulo: 'Artículo', nota_akahata: 'Nota de Akãhatã' };
 
@@ -28,7 +29,7 @@ function Etiquetas({ n }: { n: Noticia }) {
   );
 }
 
-/** Foto de la fuente o, si no hay (o no carga), una ilustración con los colores de Akãhatã. */
+/** Foto de la fuente o, si no hay (o no carga), una ilustración con el organismo que la emite. */
 export function Portada({ n, grande = false }: { n: Noticia; grande?: boolean }) {
   const [fallo, setFallo] = useState(false);
   const alto = grande ? 'aspect-[16/9]' : 'aspect-[2/1]';
@@ -44,17 +45,7 @@ export function Portada({ n, grande = false }: { n: Noticia; grande?: boolean })
       />
     );
   }
-  const fondo =
-    n.tipo === 'nota_akahata' ? 'bg-magenta' : n.sistema === 'OEA' ? 'bg-berenjena' : n.sistema === 'Mercosur' ? 'bg-naranja' : 'bg-magenta';
-  const sello = n.tipo === 'nota_akahata' ? 'Akãhatã' : n.sistema ?? 'DDHH';
-  return (
-    <div className={`${alto} relative isolate w-full overflow-hidden rounded-t-lg ${fondo}`} aria-hidden="true">
-      <div className="absolute -bottom-10 -left-8 -z-10 size-32 rounded-full bg-naranja/90" />
-      <div className="absolute -top-8 -right-6 -z-10 size-28 rounded-full border-[3px] border-rosa/70" />
-      <div className="absolute right-10 bottom-4 -z-10 size-10 rounded-full bg-rosa/60" />
-      <span className="absolute top-3 left-4 text-[28px] font-black tracking-tight text-white/95">{sello}</span>
-    </div>
-  );
+  return <PortadaIlustrada n={n} alto={alto} />;
 }
 
 function Conversacion({ cantidad }: { cantidad: number }) {
