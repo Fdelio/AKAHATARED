@@ -510,4 +510,17 @@ export const EN: Record<string, string> = {
   Salud: 'Health',
   'Todos los temas': 'All issues',
   Educación: 'Education',
+  // ---------- Imágenes de las noticias sin foto ----------
+  CIDH: 'IACHR',
+  'Comisión Interamericana de Derechos Humanos': 'Inter-American Commission on Human Rights',
+  'Relatoría Especial DESCA · CIDH': 'Special Rapporteurship on ESCER · IACHR',
+  'Corte IDH': 'IACtHR',
+  'Corte Interamericana de Derechos Humanos': 'Inter-American Court of Human Rights',
+  'Instituto de Políticas Públicas en DDHH · Mercosur': 'Institute of Public Policies on Human Rights · Mercosur',
+  'Centro por la Justicia y el Derecho Internacional': 'Center for Justice and International Law',
+  'Agenda Estado de Derecho': 'Rule of Law Agenda',
+  'Naciones Unidas': 'United Nations',
+  'Organización de los Estados Americanos': 'Organization of American States',
+  'Mercado Común del Sur': 'Southern Common Market',
+  'Equipo de trabajo en sexualidades y géneros': 'Team working on sexualities and genders',
 };
