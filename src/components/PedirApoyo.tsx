@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { TIPOS_APORTE, type NuevoPedido, type TipoAporte } from '../types';
 import { Boton } from './ui';
 import { campo, etiqueta } from './CuentaView';
+import { t } from '../lib/idioma';
 
 interface Props {
   oportunidadId: string | null;
@@ -30,36 +31,35 @@ export default function PedirApoyo({ oportunidadId, email, onEnviar, onCancelar 
 
   return (
     <form onSubmit={enviar} className="flex flex-col gap-3 rounded-lg border-2 border-naranja bg-naranja-light/40 p-3.5">
-      <b className="text-naranja-dark">Pedir acompañamiento de Akãhatã para redactar</b>
+      <b className="text-naranja-dark">{t('Pedir acompañamiento de Akãhatã para redactar')}</b>
       <p className="m-0 text-[13px] text-ink-soft">
-        El equipo de Akãhatã puede acompañarlas con la estructura, la redacción, la revisión o la traducción. Solo
-        Akãhatã ve este pedido.
+        {t('El equipo de Akãhatã puede acompañarlas con la estructura, la redacción, la revisión o la traducción. Solo Akãhatã ve este pedido.')}
       </p>
       <label className={etiqueta}>
-        Qué documento preparan
+        {t('Qué documento preparan')}
         <select className={campo} value={tipo} onChange={(e) => setTipo(e.target.value as TipoAporte)}>
-          {(Object.keys(TIPOS_APORTE) as TipoAporte[]).map((t) => (
-            <option key={t} value={t}>{TIPOS_APORTE[t]}</option>
+          {(Object.keys(TIPOS_APORTE) as TipoAporte[]).map((x) => (
+            <option key={x} value={x}>{t(TIPOS_APORTE[x])}</option>
           ))}
         </select>
       </label>
       <label className={etiqueta}>
-        Qué necesitan
+        {t('Qué necesitan')}
         <textarea
           required
           rows={3}
           className={campo}
           value={mensaje}
           onChange={(e) => setMensaje(e.target.value)}
-          placeholder="Ej.: tenemos los datos pero no sabemos cómo armar el informe; necesitamos revisión antes de enviarlo"
+          placeholder={t('Ej.: tenemos los datos pero no sabemos cómo armar el informe; necesitamos revisión antes de enviarlo')}
         />
       </label>
       <label className={etiqueta}>
-        Cómo las contactamos
-        <input required className={campo} value={contacto} onChange={(e) => setContacto(e.target.value)} placeholder="Correo, Signal, WhatsApp…" />
+        {t('Cómo las contactamos')}
+        <input required className={campo} value={contacto} onChange={(e) => setContacto(e.target.value)} placeholder={t('Correo, Signal, WhatsApp…')} />
       </label>
-      <Boton>{enviando ? 'Enviando…' : 'Enviar pedido'}</Boton>
-      <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onCancelar}>Cancelar</button>
+      <Boton>{enviando ? t('Enviando…') : t('Enviar pedido')}</Boton>
+      <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onCancelar}>{t('Cancelar')}</button>
     </form>
   );
 }

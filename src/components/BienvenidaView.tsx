@@ -1,4 +1,5 @@
-import { SelloAkahata } from './ui';
+import { SelectorIdioma, SelloAkahata } from './ui';
+import { t } from '../lib/idioma';
 import { CalendarDays, MessagesSquare, Network, Newspaper, PenLine } from 'lucide-react';
 import { Ingreso } from './CuentaView';
 
@@ -60,22 +61,22 @@ export default function BienvenidaView({ modoEjemplo, onVerOportunidades, enLaAp
         <div className="flex items-center gap-2.5">
           <img src={import.meta.env.BASE_URL + 'logo-marca.png'} alt="" className="size-14 rounded-full bg-white p-0.5" />
           <b className="text-[26px] font-black tracking-tight">Akãhatã</b>
+          {!enLaApp && <span className="ml-auto"><SelectorIdioma claro /></span>}
         </div>
         <div className="mt-6 mb-3 flex items-center gap-3">
           <img src={import.meta.env.BASE_URL + 'logo-sonar.svg'} alt="" className="size-16 flex-none rounded-2xl shadow-lg" />
-          <h1 className="m-0 text-[30px] font-black leading-[1.05]">Sonar de Incidencia Internacional</h1>
+          <h1 className="m-0 text-[30px] font-black leading-[1.05]">{t('Sonar de Incidencia Internacional')}</h1>
         </div>
         <p className="m-0 text-[15px] font-semibold leading-snug text-white/85">
-          Para que las organizaciones de América Latina lleven sus agendas a la ONU, la OEA y el Mercosur en todos los
-          temas y no vayan solas.
+          {t('Para que las organizaciones de América Latina lleven sus agendas a la ONU, la OEA y el Mercosur en todos los temas y no vayan solas.')}
         </p>
         {enLaApp ? (
           <div className="mt-6 flex flex-wrap gap-2.5">
             <button onClick={() => onIr?.('noticias')} className="rounded bg-white px-5 py-3 text-[13px] font-extrabold uppercase tracking-widest text-magenta">
-              Noticias
+              {t('Noticias')}
             </button>
             <button onClick={() => onIr?.('radar')} className="rounded border-2 border-white px-4 py-2.5 text-[13px] font-extrabold uppercase tracking-widest text-white">
-              Oportunidades
+              {t('Oportunidades')}
             </button>
           </div>
         ) : (
@@ -84,13 +85,13 @@ export default function BienvenidaView({ modoEjemplo, onVerOportunidades, enLaAp
             onClick={() => document.getElementById('entrar')?.scrollIntoView({ behavior: 'smooth' })}
             className="rounded bg-white px-5 py-3 text-[13px] font-extrabold uppercase tracking-widest text-magenta"
           >
-            Entrar
+            {t('Entrar')}
           </button>
           <button
             onClick={onVerOportunidades}
             className="rounded border-2 border-white px-4 py-2.5 text-[13px] font-extrabold uppercase tracking-widest text-white"
           >
-            Ver noticias y oportunidades
+            {t('Ver noticias y oportunidades')}
           </button>
         </div>
         )}
@@ -98,20 +99,20 @@ export default function BienvenidaView({ modoEjemplo, onVerOportunidades, enLaAp
 
       <main className="flex flex-col gap-6 px-6 pt-6 pb-8">
         <div className="rounded-lg border-2 border-naranja px-4 py-3 text-sm">
-          <b className="text-naranja-dark">Tu agenda también cabe en otros espacios.</b> Ambiente, desarrollo, economía
-          o migración se discuten en estos mecanismos. Una mirada feminista y de diversidad cambia esos debates.
+          <b className="text-naranja-dark">{t('Tu agenda también cabe en otros espacios.')}</b>{' '}
+          {t('Ambiente, desarrollo, economía o migración se discuten en estos mecanismos. Una mirada feminista y de diversidad cambia esos debates.')}
         </div>
 
         <section className="flex flex-col gap-4">
-          <h2 className="m-0 text-[13px] font-extrabold uppercase tracking-wider text-naranja-dark">Qué encontrás</h2>
+          <h2 className="m-0 text-[13px] font-extrabold uppercase tracking-wider text-naranja-dark">{t('Qué encontrás')}</h2>
           {QUE_HAY.map(({ Icono, titulo, texto }) => (
             <div key={titulo} className="flex gap-3">
               <div className="grid size-10 flex-none place-items-center rounded-full bg-magenta-light text-rosa">
                 <Icono size={20} />
               </div>
               <div>
-                <b className="block text-rosa">{titulo}</b>
-                <span className="text-sm text-ink-soft">{texto}</span>
+                <b className="block text-rosa">{t(titulo)}</b>
+                <span className="text-sm text-ink-soft">{t(texto)}</span>
               </div>
             </div>
           ))}
@@ -119,25 +120,25 @@ export default function BienvenidaView({ modoEjemplo, onVerOportunidades, enLaAp
 
         {!enLaApp && (<>
         <section className="flex flex-col gap-2">
-          <h2 className="m-0 text-[13px] font-extrabold uppercase tracking-wider text-naranja-dark">Cómo entrar</h2>
+          <h2 className="m-0 text-[13px] font-extrabold uppercase tracking-wider text-naranja-dark">{t('Cómo entrar')}</h2>
           <ol className="m-0 flex list-decimal flex-col gap-1.5 pl-5 text-sm marker:font-extrabold marker:text-naranja">
-            {PASOS.map((p) => <li key={p}>{p}</li>)}
+            {PASOS.map((p) => <li key={p}>{t(p)}</li>)}
           </ol>
         </section>
 
         <section id="entrar" className="flex flex-col gap-3 rounded-lg bg-panel p-4">
-          <h2 className="m-0 text-lg font-black text-rosa">Entrar</h2>
+          <h2 className="m-0 text-lg font-black text-rosa">{t('Entrar')}</h2>
           <Ingreso modoEjemplo={modoEjemplo} />
         </section>
 
         <button className="self-center text-sm font-bold text-rosa underline" onClick={onVerOportunidades}>
-          Ver noticias y oportunidades sin registrarme
+          {t('Ver noticias y oportunidades sin registrarme')}
         </button>
         </>)}
 
         <SelloAkahata />
         <p className="m-0 -mt-2 text-center text-xs text-ink-soft">
-          Pedimos pocos datos y cada organización elige qué es público.
+          {t('Pedimos pocos datos y cada organización elige qué es público.')}
         </p>
       </main>
     </div>

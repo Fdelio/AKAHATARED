@@ -19,7 +19,8 @@ import { NuevaContrasena } from './components/CuentaView';
 import BienvenidaView from './components/BienvenidaView';
 import NoticiasView, { NotaView } from './components/NoticiasView';
 import NotaForm from './components/NotaForm';
-import { Boton, useImagen } from './components/ui';
+import { Boton, SelectorIdioma, useImagen } from './components/ui';
+import { idioma, t, useIdioma } from './lib/idioma';
 
 type ItemNav = { id: Pantalla; label: string; Icono: typeof Radio };
 const NAV: ItemNav[] = [
@@ -65,6 +66,8 @@ function leerRuta(): {
 }
 
 export default function App() {
+  // Al cambiar de idioma se vuelve a dibujar toda la app.
+  useIdioma();
   const [ruta, setRuta] = useState(leerRuta);
   const [oportunidades, setOportunidades] = useState<Oportunidad[]>([]);
   const [pendientes, setPendientes] = useState<Oportunidad[]>([]);
@@ -133,7 +136,7 @@ export default function App() {
       setParticipaciones([...parts]);
       setError(null);
     } catch (e) {
-      setError('No se pudieron cargar los datos. Revisá tu conexión e intentá de nuevo.');
+      setError(t('No se pudieron cargar los datos. Revisá tu conexión e intentá de nuevo.'));
       console.error(e);
     } finally {
       setListo(true);
@@ -172,10 +175,10 @@ export default function App() {
     try {
       await accion();
       await cargar();
-      setAviso(mensaje);
+      setAviso(t(mensaje));
     } catch (e) {
       console.error(e);
-      setAviso('No se pudo guardar. Intentá de nuevo.');
+      setAviso(t('No se pudo guardar. Intentá de nuevo.'));
     }
   };
 
@@ -195,13 +198,13 @@ export default function App() {
     + pedidos.filter((p) => p.estado === 'nuevo').length + independientes.length;
 
   const pedirIngreso = () => {
-    setAviso(
+    setAviso(t(
       independiente
         ? 'Sumarse a oportunidades es para organizaciones'
         : sesion?.organizacion
           ? 'Tu organización todavía espera aprobación'
           : 'Entrá con tu organización para sumarte',
-    );
+    ));
     ir('cuenta');
   };
 
@@ -215,11 +218,11 @@ export default function App() {
     try {
       await datos.nombrarResponsable(perfilId, si);
       await cargar();
-      setAviso(si ? 'Ahora es responsable' : 'Ya no es responsable');
+      setAviso(t(si ? 'Ahora es responsable' : 'Ya no es responsable'));
     } catch (e) {
       console.error(e);
       const m = (e as { message?: string }).message ?? '';
-      setAviso(m.includes('responsable') ? m : 'No se pudo guardar. Intentá de nuevo.');
+      setAviso(m.includes('responsable') ? m : t('No se pudo guardar. Intentá de nuevo.'));
     }
   };
 
@@ -232,12 +235,12 @@ export default function App() {
       if (enEdicion) await datos.actualizarOportunidad(enEdicion.id, o, publicar);
       else await datos.crearOportunidad(o, publicar);
       await cargar();
-      setAviso(publicar ? 'Publicada en el sonar' : 'Guardada en Revisión');
+      setAviso(t(publicar ? 'Publicada en el sonar' : 'Guardada en Revisión'));
       ir(enEdicion && publicar ? 'op-' + enEdicion.id : publicar ? 'radar' : 'revision');
       return true;
     } catch (e) {
       console.error(e);
-      setAviso('No se pudo guardar. Intentá de nuevo.');
+      setAviso(t('No se pudo guardar. Intentá de nuevo.'));
       return false;
     }
   };
@@ -246,11 +249,11 @@ export default function App() {
     try {
       await datos.guardarSesionOrgano(id, s);
       setSesiones(await datos.listarSesiones());
-      setAviso(id ? 'Sesión actualizada' : 'Sesión agregada al calendario');
+      setAviso(t(id ? 'Sesión actualizada' : 'Sesión agregada al calendario'));
       return true;
     } catch (e) {
       console.error(e);
-      setAviso('No se pudo guardar. Intentá de nuevo.');
+      setAviso(t('No se pudo guardar. Intentá de nuevo.'));
       return false;
     }
   };
@@ -264,12 +267,12 @@ export default function App() {
       if (notaEnEdicion) await datos.actualizarNoticia(notaEnEdicion.id, n, publicar ? 'publicada' : 'pendiente');
       else await datos.crearNoticia(n, publicar);
       await cargar();
-      setAviso(publicar ? 'Publicada en Noticias' : 'Guardada en Revisión');
+      setAviso(t(publicar ? 'Publicada en Noticias' : 'Guardada en Revisión'));
       ir(notaEnEdicion && publicar ? 'nota-' + notaEnEdicion.id : publicar ? 'noticias' : 'revision');
       return true;
     } catch (e) {
       console.error(e);
-      setAviso('No se pudo guardar. Intentá de nuevo.');
+      setAviso(t('No se pudo guardar. Intentá de nuevo.'));
       return false;
     }
   };
@@ -277,14 +280,14 @@ export default function App() {
   const notaAbierta = ruta.notaId ? [...noticias, ...noticiasPendientes].find((n) => n.id === ruta.notaId) : undefined;
   const abierta = ruta.oportunidadId ? oportunidades.find((o) => o.id === ruta.oportunidadId) : undefined;
   const [titulo, subtitulo] = abierta
-    ? [abierta.mecanismo, abierta.sistema]
+    ? [abierta.mecanismo, t(abierta.sistema)]
     : notaAbierta
-      ? ['Noticias', notaAbierta.fuente_nombre]
+      ? [t('Noticias'), notaAbierta.fuente_nombre]
       : ruta.notaEditar
-        ? [ruta.notaEditar === 'nueva' ? 'Escribir una nota' : 'Editar noticia', 'Revisá el texto antes de publicar']
+        ? [t(ruta.notaEditar === 'nueva' ? 'Escribir una nota' : 'Editar noticia'), t('Revisá el texto antes de publicar')]
     : ruta.editarId
-      ? ['Editar oportunidad', 'Revisá el texto antes de publicar']
-      : TITULOS[ruta.pantalla];
+      ? [t('Editar oportunidad'), t('Revisá el texto antes de publicar')]
+      : TITULOS[ruta.pantalla].map((x) => t(x));
 
   if (!listo) return <div className="min-h-screen bg-fondo" aria-busy="true" />;
 
@@ -292,12 +295,12 @@ export default function App() {
     return (
       <div className="mx-auto flex min-h-screen max-w-[480px] md:max-w-[960px] flex-col gap-4 bg-fondo p-5">
         <img src={import.meta.env.BASE_URL + 'logo-marca.png'} alt="Akãhatã" className="h-10 self-start" />
-        <p className="m-0 text-sm text-ink-soft">Elegí tu contraseña nueva. Después entrás con tu correo y esta contraseña, sin esperar correos.</p>
+        <p className="m-0 text-sm text-ink-soft">{t('Elegí tu contraseña nueva. Después entrás con tu correo y esta contraseña, sin esperar correos.')}</p>
         <NuevaContrasena
-          titulo="Tu contraseña nueva"
+          titulo={t('Tu contraseña nueva')}
           onListo={() => {
             setRecuperando(false);
-            setAviso('Listo, guardamos tu contraseña');
+            setAviso(t('Listo, guardamos tu contraseña'));
             ir('noticias');
           }}
         />
@@ -324,11 +327,15 @@ export default function App() {
         <img src={import.meta.env.BASE_URL + 'logo-sonar.svg'} alt="" className="size-12 flex-none rounded-full" />
         <div className="min-w-0 flex-1">
           <div className="text-[19px] font-black leading-[1.1] tracking-tight text-ink sm:text-[22px]">
-            <span className="text-naranja">Akãhatã:</span> Sonar de Incidencia <span className="text-rosa">Internacional</span>
+            {idioma() === 'es' ? (
+              <><span className="text-naranja">Akãhatã:</span> Sonar de Incidencia <span className="text-rosa">Internacional</span></>
+            ) : (
+              <><span className="text-naranja">Akãhatã:</span> <span className="text-rosa">International</span> Advocacy Sonar</>
+            )}
           </div>
         </div>
         {revisora && (
-          <button aria-label="Revisión" onClick={() => ir('revision')} className="relative grid size-9 flex-none place-items-center rounded-full bg-magenta-light text-rosa">
+          <button aria-label={t('Revisión')} onClick={() => ir('revision')} className="relative grid size-9 flex-none place-items-center rounded-full bg-magenta-light text-rosa">
             <CheckCheck size={18} />
             {porRevisar > 0 && (
               <span className="absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full bg-naranja px-1 text-[10px] font-extrabold text-berenjena">
@@ -341,7 +348,7 @@ export default function App() {
       </header>
       {modoEjemplo && (
         <div className="bg-naranja-light px-5 py-1.5 text-[11px] font-extrabold uppercase tracking-widest text-naranja-dark">
-          Modo ejemplo · datos inventados
+          {t('Modo ejemplo · datos inventados')}
         </div>
       )}
       {ruta.pantalla === 'inicio' ? (
@@ -353,7 +360,7 @@ export default function App() {
         <div className="absolute -bottom-[92px] -left-[70px] -z-10 h-[120px] w-[200px] rounded-full bg-naranja" />
         <div className="absolute -top-[26px] -right-[26px] -z-10 size-24 rounded-full border-2 border-naranja" />
         {(abierta || notaAbierta) && (
-          <button aria-label="Volver" onClick={() => ir(abierta ? 'radar' : 'noticias')} className="grid size-9 flex-none place-items-center rounded-full bg-white text-lg font-extrabold text-magenta shadow-md">
+          <button aria-label={t('Volver')} onClick={() => ir(abierta ? 'radar' : 'noticias')} className="grid size-9 flex-none place-items-center rounded-full bg-white text-lg font-extrabold text-magenta shadow-md">
             ←
           </button>
         )}
@@ -409,7 +416,11 @@ export default function App() {
             onGuardarSesion={revisora ? guardarSesion : undefined}
             onBorrarSesion={revisora ? (id) => ejecutar(() => datos.borrarSesionOrgano(id), 'Sesión borrada del calendario') : undefined}
           />
-        ) : ruta.pantalla === 'cuenta' ? (
+        ) : ruta.pantalla === 'cuenta' ? (<>
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-lg bg-panel px-3.5 py-2.5 text-sm font-bold">
+            <span>Idioma · Language</span>
+            <SelectorIdioma />
+          </div>
           <CuentaView
             sesion={sesion}
             modoEjemplo={modoEjemplo}
@@ -426,24 +437,24 @@ export default function App() {
             onSalir={() => ejecutar(datos.salir, 'Saliste de la app').then(() => ir('radar'))}
             onRecargar={cargar}
             onDadaDeBaja={() => {
-              setAviso('Borramos tu cuenta. Gracias por haber sido parte.');
+              setAviso(t('Borramos tu cuenta. Gracias por haber sido parte.'));
               ir('radar');
               cargar();
             }}
           />
-        ) : !sesion && (ruta.pantalla === 'red' || ruta.pantalla === 'mias' || ruta.pantalla === 'chat') ? (
+        </>) : !sesion && (ruta.pantalla === 'red' || ruta.pantalla === 'mias' || ruta.pantalla === 'chat') ? (
           <div className="flex flex-col gap-4">
             <p className="m-0 text-sm text-ink-soft">
-              {ruta.pantalla === 'chat'
+              {t(ruta.pantalla === 'chat'
                 ? 'El chat es solo para las organizaciones y personas de la red y el equipo de Akãhatã.'
                 : ruta.pantalla === 'red'
                 ? 'El mapa de la red lo ven solo las organizaciones y personas que forman parte, para cuidar a quienes trabajan en contextos de riesgo.'
-                : 'Entrá con tu organización para registrar su trabajo y pedir acompañamiento a Akãhatã.'}
+                : 'Entrá con tu organización para registrar su trabajo y pedir acompañamiento a Akãhatã.')}
             </p>
-            <Boton onClick={() => ir('cuenta')}>Entrar</Boton>
+            <Boton onClick={() => ir('cuenta')}>{t('Entrar')}</Boton>
           </div>
         ) : (ruta.pantalla === 'revision' || ruta.pantalla === 'cargar') && !revisora ? (
-          <p className="m-0 text-sm text-ink-soft">Esta sección es solo para el equipo de Akãhatã.</p>
+          <p className="m-0 text-sm text-ink-soft">{t('Esta sección es solo para el equipo de Akãhatã.')}</p>
         ) : ruta.pantalla === 'cargar' && ruta.notaEditar ? (
           ruta.notaEditar !== 'nueva' && !notaEnEdicion ? (
             <p className="m-0 text-sm text-ink-soft">Cargando la noticia…</p>
@@ -459,7 +470,7 @@ export default function App() {
         ) : ruta.pantalla === 'chat' ? (
           <div className="flex flex-col gap-3">
           <div className="grid grid-cols-2 rounded-lg bg-panel p-1" role="tablist">
-            {([['salas', 'Salas de la red'], ['privados', 'Privados' + (sinLeer ? ` (${sinLeer})` : '')]] as const).map(([id, t]) => {
+            {([['salas', t('Salas de la red')], ['privados', t('Privados') + (sinLeer ? ` (${sinLeer})` : '')]] as const).map(([id, etiqueta]) => {
               const activa = id === 'privados' ? ruta.privado !== undefined : ruta.privado === undefined;
               return (
                 <button
@@ -469,7 +480,7 @@ export default function App() {
                   onClick={() => ir(id === 'privados' ? 'privados' : 'chat')}
                   className={`rounded-md py-2 text-[12px] font-extrabold uppercase tracking-wider ${activa ? 'bg-magenta text-white' : 'text-ink-soft'}`}
                 >
-                  {t}
+                  {etiqueta}
                 </button>
               );
             })}
@@ -565,7 +576,7 @@ export default function App() {
       </main>
       </>)}
 
-      <nav className="sticky bottom-0 z-20 grid grid-cols-6 border-t border-line bg-fondo/90 backdrop-blur-md sm:rounded-b-3xl pb-[env(safe-area-inset-bottom)]" aria-label="Secciones">
+      <nav className="sticky bottom-0 z-20 grid grid-cols-6 border-t border-line bg-fondo/90 backdrop-blur-md sm:rounded-b-3xl pb-[env(safe-area-inset-bottom)]" aria-label={t('Secciones')}>
         {nav.map(({ id, label, Icono }) => {
           const actual = abierta ? id === 'radar' : ruta.pantalla === id;
           return (
@@ -583,7 +594,7 @@ export default function App() {
                   </span>
                 )}
               </span>
-              {label}
+              {t(label)}
             </button>
           );
         })}
@@ -604,7 +615,7 @@ export default function App() {
 function BotonCuenta({ sesion, onClick }: { sesion: Sesion | null; onClick: () => void }) {
   const foto = useImagen(sesion ? `perfiles/${sesion.id}.jpg` : null, sesion?.foto_en);
   return (
-    <button aria-label="Tu cuenta" onClick={onClick} className="grid size-9 flex-none place-items-center overflow-hidden rounded-full bg-magenta-light text-rosa">
+    <button aria-label={t('Tu cuenta')} onClick={onClick} className="grid size-9 flex-none place-items-center overflow-hidden rounded-full bg-magenta-light text-rosa">
       {foto ? <img src={foto} alt="" className="size-full object-cover" /> : <UserRound size={18} />}
     </button>
   );

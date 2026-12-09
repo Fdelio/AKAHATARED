@@ -4,6 +4,7 @@ import { COMO_SE_PRESENTA, type NuevaOrganizacion, type Organizacion, type Perfi
 import { Boton, Iniciales, SelloAkahata } from './ui';
 import { Avatar } from './RedView';
 import * as datos from '../lib/datos';
+import { t } from '../lib/idioma';
 
 const TEMAS = [
   'Personas LGBTI+', 'Derechos sexuales y reproductivos', 'Identidad de género', 'Violencia de género',
@@ -42,9 +43,9 @@ function CampoContrasena({
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
-        aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        aria-label={t(visible ? 'Ocultar contraseña' : 'Mostrar contraseña')}
         aria-pressed={visible}
-        title={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        title={t(visible ? 'Ocultar contraseña' : 'Mostrar contraseña')}
         className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-ink-soft hover:text-rosa focus:text-rosa focus:outline-none"
       >
         {visible ? <EyeOff size={20} aria-hidden /> : <Eye size={20} aria-hidden />}
@@ -80,12 +81,12 @@ export default function CuentaView({
     return (
       <div className="flex flex-col gap-4">
         <p className="m-0 rounded-lg bg-naranja-light p-3.5 text-sm text-naranja-dark">
-          <b>Pediste entrar a la red como persona independiente.</b> El equipo de Akãhatã lo va a revisar y, si hace falta,
-          te escribe a tu correo. Mientras tanto podés ver las oportunidades y las noticias.
+          <b>{t('Pediste entrar a la red como persona independiente.')}</b>{' '}
+          {t('El equipo de Akãhatã lo va a revisar y, si hace falta, te escribe a tu correo. Mientras tanto podés ver las oportunidades y las noticias.')}
         </p>
         <TuPerfil perfil={sesion.perfil} perfilId={sesion.id} fotoEn={sesion.foto_en} aprobada={false} independiente onGuardado={onRecargar} />
-        <Boton variante="borde" onClick={onCancelarIndependiente}>Cancelar el pedido</Boton>
-        <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>Salir</button>
+        <Boton variante="borde" onClick={onCancelarIndependiente}>{t('Cancelar el pedido')}</Boton>
+        <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>{t('Salir')}</button>
         <DarmeDeBaja tieneOrganizacion={false} onListo={onDadaDeBaja} />
       </div>
     );
@@ -94,21 +95,21 @@ export default function CuentaView({
     return (
       <div className="flex flex-col gap-4">
         <div className="rounded-lg border border-line p-3.5">
-          <div className="text-[11px] font-extrabold uppercase tracking-widest text-naranja-dark">En la red</div>
-          <b className="block text-lg leading-tight text-rosa">Persona independiente</b>
+          <div className="text-[11px] font-extrabold uppercase tracking-widest text-naranja-dark">{t('En la red')}</div>
+          <b className="block text-lg leading-tight text-rosa">{t('Persona independiente')}</b>
           <span className="text-sm text-ink-soft">
-            Ves la Red, el chat y el foro. Lo que escribís va firmado con tu nombre visible.
+            {t('Ves la Red, el chat y el foro. Lo que escribís va firmado con tu nombre visible.')}
           </span>
         </div>
         <TuPerfil perfil={sesion.perfil} perfilId={sesion.id} fotoEn={sesion.foto_en} aprobada independiente onGuardado={onRecargar} />
         <div className="text-sm text-ink-soft">
-          Ingresaste como <b className="text-ink">{sesion.email}</b>
-          {sesion.rol === 'revisora' && ' (equipo de Akãhatã)'}. Tu correo no se muestra a nadie.
+          {t('Ingresaste como')} <b className="text-ink">{sesion.email}</b>
+          {sesion.rol === 'revisora' && ` (${t('equipo de Akãhatã')})`}. {t('Tu correo no se muestra a nadie.')}
         </div>
         <CambiarContrasena />
         {sesion.rol === 'revisora' && <EquipoAkahata />}
         <SumarmeAUnaOrganizacion organizaciones={organizaciones} onPedirUnirme={onPedirUnirme} />
-        {!modoEjemplo && <Boton variante="borde" onClick={onSalir}>Salir</Boton>}
+        {!modoEjemplo && <Boton variante="borde" onClick={onSalir}>{t('Salir')}</Boton>}
         <DarmeDeBaja tieneOrganizacion={false} independiente onListo={onDadaDeBaja} />
       </div>
     );
@@ -117,11 +118,11 @@ export default function CuentaView({
     return (
       <div className="flex flex-col gap-4">
         <p className="m-0 rounded-lg bg-naranja-light p-3.5 text-sm text-naranja-dark">
-          Pediste sumarte a <b>{sesion.solicitud.nombre}</b>. Te va a aceptar una responsable de esa organización o el equipo de
-          Akãhatã. Mientras tanto podés ver las oportunidades.
+          {t('Pediste sumarte a')} <b>{sesion.solicitud.nombre}</b>.{' '}
+          {t('Te va a aceptar una responsable de esa organización o el equipo de Akãhatã. Mientras tanto podés ver las oportunidades.')}
         </p>
-        <Boton variante="borde" onClick={onCancelarSolicitud}>Cancelar el pedido</Boton>
-        <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>Salir</button>
+        <Boton variante="borde" onClick={onCancelarSolicitud}>{t('Cancelar el pedido')}</Boton>
+        <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>{t('Salir')}</button>
         <DarmeDeBaja tieneOrganizacion={false} onListo={onDadaDeBaja} />
       </div>
     );
@@ -148,37 +149,37 @@ export default function CuentaView({
     <div className="flex flex-col gap-4">
       {!org.aprobada && (
         <p className="m-0 rounded-lg bg-naranja-light p-3.5 text-sm text-naranja-dark">
-          <b>Tu organización está esperando la aprobación de Akãhatã.</b> Mientras tanto podés ver el sonar. Cuando la
-          aprueben vas a poder sumarte a oportunidades y aparecer en la red.
+          <b>{t('Tu organización está esperando la aprobación de Akãhatã.')}</b>{' '}
+          {t('Mientras tanto podés ver el sonar. Cuando la aprueben vas a poder sumarte a oportunidades y aparecer en la red.')}
         </p>
       )}
       <div className="flex flex-col gap-3 rounded-lg border border-line p-3.5">
         <div className="flex items-center gap-3">
           <Iniciales org={org} grande />
           <div className="min-w-0">
-            <div className="text-[11px] font-extrabold uppercase tracking-widest text-naranja-dark">Tu organización</div>
+            <div className="text-[11px] font-extrabold uppercase tracking-widest text-naranja-dark">{t('Tu organización')}</div>
             <b className="block text-lg leading-tight text-rosa">{org.nombre}</b>
-            <span className="text-sm text-ink-soft">{org.pais}{org.temas.length > 0 && ' · ' + org.temas.join(', ')}</span>
+            <span className="text-sm text-ink-soft">{org.pais}{org.temas.length > 0 && ' · ' + org.temas.map((x) => t(x)).join(', ')}</span>
           </div>
         </div>
         {(sesion.responsable || sesion.rol === 'revisora') && <CambiarImagen
           tiene={!!org.logo_en}
-          textoSubir="Subir el logo de la organización"
-          textoCambiar="Cambiar el logo"
-          textoBorrar="Sacar el logo"
-          ayuda="Opcional. Lo ven las organizaciones de la red. Lo pueden cambiar las responsables de tu organización."
+          textoSubir={t('Subir el logo de la organización')}
+          textoCambiar={t('Cambiar el logo')}
+          textoBorrar={t('Sacar el logo')}
+          ayuda={t('Opcional. Lo ven las organizaciones de la red. Lo pueden cambiar las responsables de tu organización.')}
           onCambiar={(a) => datos.cambiarLogo(org.id, a)}
           onListo={onRecargar}
         />}
       </div>
       <TuPerfil perfil={sesion.perfil} perfilId={sesion.id} fotoEn={sesion.foto_en} aprobada={org.aprobada} onGuardado={onRecargar} />
       <div className="text-sm text-ink-soft">
-        Ingresaste como <b className="text-ink">{sesion.email}</b>
-        {sesion.rol === 'revisora' && ' (equipo de Akãhatã)'}. Tu correo no se muestra a nadie.
+        {t('Ingresaste como')} <b className="text-ink">{sesion.email}</b>
+        {sesion.rol === 'revisora' && ` (${t('equipo de Akãhatã')})`}. {t('Tu correo no se muestra a nadie.')}
       </div>
       <CambiarContrasena />
       {sesion.rol === 'revisora' && <EquipoAkahata />}
-      {!modoEjemplo && <Boton variante="borde" onClick={onSalir}>Salir</Boton>}
+      {!modoEjemplo && <Boton variante="borde" onClick={onSalir}>{t('Salir')}</Boton>}
       <DarmeDeBaja tieneOrganizacion onListo={onDadaDeBaja} />
       <SelloAkahata />
     </div>
@@ -197,7 +198,7 @@ function DarmeDeBaja({
   if (!abierto)
     return (
       <button type="button" className="self-start text-sm text-ink-soft underline" onClick={() => setAbierto(true)}>
-        Darme de baja y borrar mi cuenta
+        {t('Darme de baja y borrar mi cuenta')}
       </button>
     );
 
@@ -214,47 +215,44 @@ function DarmeDeBaja({
 
   return (
     <form onSubmit={enviar} className="flex flex-col gap-3 rounded-lg border-2 border-rosa/40 p-3.5">
-      <b className="text-rosa">Darme de baja</b>
+      <b className="text-rosa">{t('Darme de baja')}</b>
       <p className="m-0 text-sm text-ink">
-        Se borra tu cuenta de la app: tu correo, tu contraseña, tu perfil y tus mensajes privados. No te vamos a mandar
-        más correos. No se puede deshacer: si querés volver, creás una cuenta nueva.
+        {t('Se borra tu cuenta de la app: tu correo, tu contraseña, tu perfil y tus mensajes privados. No te vamos a mandar más correos. No se puede deshacer: si querés volver, creás una cuenta nueva.')}
       </p>
       {tieneOrganizacion && (
         <p className="m-0 text-sm text-ink-soft">
-          Tu organización sigue en la red con el resto de su equipo. Lo que escribiste en el chat y en los comentarios
-          está firmado por la organización y queda sin tu nombre.
+          {t('Tu organización sigue en la red con el resto de su equipo. Lo que escribiste en el chat y en los comentarios está firmado por la organización y queda sin tu nombre.')}
         </p>
       )}
       {independiente && (
         <p className="m-0 text-sm text-ink-soft">
-          Si no lo borrás, lo que escribiste en el chat y en los comentarios queda firmado como “Persona que se dio de baja”.
+          {t('Si no lo borrás, lo que escribiste en el chat y en los comentarios queda firmado como “Persona que se dio de baja”.')}
         </p>
       )}
       <label className="flex items-start gap-2.5 text-sm text-ink">
         <input type="checkbox" className="mt-1 size-4 accent-rosa" checked={borrarLoQueEscribi} onChange={(e) => setBorrarLoQueEscribi(e.target.checked)} />
-        <span>Borrar también todo lo que escribí en el chat y en los comentarios de noticias.</span>
+        <span>{t('Borrar también todo lo que escribí en el chat y en los comentarios de noticias.')}</span>
       </label>
       <label className={etiqueta}>
-        Para confirmar, escribí BORRAR
+        {t('Para confirmar, escribí BORRAR')}
         <input className={campo} value={confirmacion} onChange={(e) => setConfirmacion(e.target.value)} autoComplete="off" />
       </label>
       {estado === 'ultima' && (
         <p className="m-0 text-sm text-rosa">
-          Sos la única persona del equipo de Akãhatã que puede revisar. Antes de darte de baja, sumá a otra persona al
-          equipo.
+          {t('Sos la única persona del equipo de Akãhatã que puede revisar. Antes de darte de baja, sumá a otra persona al equipo.')}
         </p>
       )}
-      {estado === 'error' && <p className="m-0 text-sm text-rosa">No se pudo borrar la cuenta. Intentá de nuevo.</p>}
+      {estado === 'error' && <p className="m-0 text-sm text-rosa">{t('No se pudo borrar la cuenta. Intentá de nuevo.')}</p>}
       <div className="flex flex-wrap gap-2">
         <button
           type="submit"
           disabled={confirmacion.trim().toUpperCase() !== 'BORRAR' || estado === 'borrando'}
           className="rounded bg-magenta px-4 py-2.5 text-[13px] font-extrabold uppercase tracking-wider text-white disabled:opacity-40"
         >
-          {estado === 'borrando' ? 'Borrando…' : 'Borrar mi cuenta'}
+          {estado === 'borrando' ? t('Borrando…') : t('Borrar mi cuenta')}
         </button>
         <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={() => setAbierto(false)}>
-          Cancelar
+          {t('Cancelar')}
         </button>
       </div>
     </form>
@@ -288,9 +286,9 @@ function EquipoAkahata() {
   return (
     <form onSubmit={enviar} className="flex flex-col gap-3 rounded-lg border border-line p-3.5">
       <div>
-        <div className="text-[11px] font-extrabold uppercase tracking-widest text-naranja-dark">Equipo de Akãhatã</div>
+        <div className="text-[11px] font-extrabold uppercase tracking-widest text-naranja-dark">{t('Equipo de Akãhatã')}</div>
         <p className="m-0 mt-1 text-sm text-ink-soft">
-          Estas personas pueden cargar noticias y oportunidades y aprobar lo que está en Revisión.
+          {t('Estas personas pueden cargar noticias y oportunidades y aprobar lo que está en Revisión.')}
         </p>
       </div>
       {equipo && equipo.length > 0 && (
@@ -298,21 +296,21 @@ function EquipoAkahata() {
           {equipo.map((p) => (
             <li key={p.email}>
               {p.email}
-              {!p.activa && <span className="text-ink-soft"> · todavía no creó su cuenta</span>}
+              {!p.activa && <span className="text-ink-soft"> · {t('todavía no creó su cuenta')}</span>}
             </li>
           ))}
         </ul>
       )}
       <label className={etiqueta}>
-        Sumar a alguien por su correo
+        {t('Sumar a alguien por su correo')}
         <input type="email" required className={campo} value={email} onChange={(e) => { setEmail(e.target.value); setEstado(''); }} placeholder="nombre@akahataorg.org" />
         <span className="text-xs font-normal text-ink-soft">
-          Si ya tiene cuenta, el rol es inmediato. Si no, lo recibe cuando cree su cuenta con ese correo y lo confirme.
+          {t('Si ya tiene cuenta, el rol es inmediato. Si no, lo recibe cuando cree su cuenta con ese correo y lo confirme.')}
         </span>
       </label>
-      {estado === 'listo' && <p className="m-0 text-sm font-bold text-rosa">Listo, la sumamos al equipo.</p>}
-      {estado === 'error' && <p className="m-0 text-sm text-rosa">No se pudo sumar. Revisá el correo.</p>}
-      <Boton variante="borde">{estado === 'guardando' ? 'Sumando…' : 'Sumar al equipo'}</Boton>
+      {estado === 'listo' && <p className="m-0 text-sm font-bold text-rosa">{t('Listo, la sumamos al equipo.')}</p>}
+      {estado === 'error' && <p className="m-0 text-sm text-rosa">{t('No se pudo sumar. Revisá el correo.')}</p>}
+      <Boton variante="borde">{estado === 'guardando' ? t('Sumando…') : t('Sumar al equipo')}</Boton>
     </form>
   );
 }
@@ -341,65 +339,64 @@ function TuPerfil({
   return (
     <form onSubmit={enviar} className="flex flex-col gap-3 rounded-lg border border-line p-3.5">
       <div>
-        <div className="text-[11px] font-extrabold uppercase tracking-widest text-naranja-dark">Tu perfil</div>
+        <div className="text-[11px] font-extrabold uppercase tracking-widest text-naranja-dark">{t('Tu perfil')}</div>
         <p className="m-0 mt-1 text-sm text-ink-soft">
-          Todo es opcional. Podés usar un apodo o solo tu nombre de pila. Si tu trabajo te pone en riesgo, no pongas
-          nada que te identifique.
+          {t('Todo es opcional. Podés usar un apodo o solo tu nombre de pila. Si tu trabajo te pone en riesgo, no pongas nada que te identifique.')}
         </p>
       </div>
       <div className="flex items-center gap-3">
         <Avatar nombre={p.nombre_visible || '·'} perfilId={perfilId} foto_en={fotoEn} />
         <CambiarImagen
           tiene={!!fotoEn}
-          textoSubir="Subir una foto"
-          textoCambiar="Cambiar la foto"
-          textoBorrar="Sacar la foto"
-          ayuda="Opcional. Puede ser una foto tuya, un dibujo o lo que quieras. La ven solo las organizaciones de la red, y solo si elegís aparecer en la red."
+          textoSubir={t('Subir una foto')}
+          textoCambiar={t('Cambiar la foto')}
+          textoBorrar={t('Sacar la foto')}
+          ayuda={t('Opcional. Puede ser una foto tuya, un dibujo o lo que quieras. La ven solo las organizaciones de la red, y solo si elegís aparecer en la red.')}
           onCambiar={datos.cambiarMiFoto}
           onListo={onGuardado}
         />
       </div>
       <label className={etiqueta}>
-        Cómo querés que te vean
-        <input className={campo} maxLength={80} value={p.nombre_visible} onChange={(e) => cambiar('nombre_visible', e.target.value)} placeholder="Ej.: Camila" />
+        {t('Cómo querés que te vean')}
+        <input className={campo} maxLength={80} value={p.nombre_visible} onChange={(e) => cambiar('nombre_visible', e.target.value)} placeholder={t('Ej.: Camila')} />
       </label>
       {independiente && (
         <>
           <label className={etiqueta}>
-            Cómo te presentás
+            {t('Cómo te presentás')}
             <select className={campo} value={p.se_presenta} onChange={(e) => cambiar('se_presenta', e.target.value)}>
-              <option value="">Elegí…</option>
-              {COMO_SE_PRESENTA.map((x) => <option key={x}>{x}</option>)}
+              <option value="">{t('Elegí…')}</option>
+              {COMO_SE_PRESENTA.map((x) => <option key={x} value={x}>{t(x)}</option>)}
             </select>
           </label>
           <label className={etiqueta}>
-            País
+            {t('País')}
             <input className={campo} maxLength={60} value={p.pais} onChange={(e) => cambiar('pais', e.target.value)} />
           </label>
         </>
       )}
       <label className={etiqueta}>
-        {independiente ? 'Qué hacés' : 'Qué hacés en tu organización'}
-        <input className={campo} maxLength={80} value={p.cargo} onChange={(e) => cambiar('cargo', e.target.value)} placeholder="Ej.: incidencia internacional" />
+        {t(independiente ? 'Qué hacés' : 'Qué hacés en tu organización')}
+        <input className={campo} maxLength={80} value={p.cargo} onChange={(e) => cambiar('cargo', e.target.value)} placeholder={t('Ej.: incidencia internacional')} />
       </label>
       <label className={etiqueta}>
-        Algo sobre vos o tu trabajo
-        <textarea className={campo} rows={3} maxLength={400} value={p.presentacion} onChange={(e) => cambiar('presentacion', e.target.value)} placeholder="Temas en los que trabajás, idiomas, espacios donde participaste…" />
+        {t('Algo sobre vos o tu trabajo')}
+        <textarea className={campo} rows={3} maxLength={400} value={p.presentacion} onChange={(e) => cambiar('presentacion', e.target.value)} placeholder={t('Temas en los que trabajás, idiomas, espacios donde participaste…')} />
       </label>
       <label className="flex items-start gap-2.5 text-sm text-ink">
         <input type="checkbox" className="mt-1 size-4 accent-rosa" checked={p.visible_en_red} onChange={(e) => cambiar('visible_en_red', e.target.checked)} />
-        <span><b>Aparecer en la red.</b> Tu nombre, lo que hacés y {independiente ? 'cómo te presentás' : 'tu organización'} se ven solo dentro de la red (organizaciones y personas aprobadas).</span>
+        <span><b>{t('Aparecer en la red.')}</b> {t(independiente ? 'Tu nombre, lo que hacés y cómo te presentás se ven solo dentro de la red (organizaciones y personas aprobadas).' : 'Tu nombre, lo que hacés y tu organización se ven solo dentro de la red (organizaciones y personas aprobadas).')}</span>
       </label>
       <label className="flex items-start gap-2.5 text-sm text-ink">
         <input type="checkbox" className="mt-1 size-4 accent-rosa" checked={p.acepta_mensajes} onChange={(e) => cambiar('acepta_mensajes', e.target.checked)} />
-        <span><b>Recibir mensajes privados</b> dentro de la app. Nadie ve tu correo.</span>
+        <span><b>{t('Recibir mensajes privados')}</b> {t('dentro de la app. Nadie ve tu correo.')}</span>
       </label>
       {!aprobada && p.visible_en_red && (
-        <p className="m-0 text-xs text-naranja-dark">Vas a aparecer cuando Akãhatã {independiente ? 'apruebe tu pedido' : 'apruebe tu organización'}.</p>
+        <p className="m-0 text-xs text-naranja-dark">{t(independiente ? 'Vas a aparecer cuando Akãhatã apruebe tu pedido.' : 'Vas a aparecer cuando Akãhatã apruebe tu organización.')}</p>
       )}
-      {estado === 'listo' && <p className="m-0 text-sm font-bold text-rosa">Listo, guardamos tu perfil.</p>}
-      {estado === 'error' && <p className="m-0 text-sm text-rosa">No se pudo guardar. Intentá de nuevo.</p>}
-      <Boton variante="borde">{estado === 'guardando' ? 'Guardando…' : 'Guardar perfil'}</Boton>
+      {estado === 'listo' && <p className="m-0 text-sm font-bold text-rosa">{t('Listo, guardamos tu perfil.')}</p>}
+      {estado === 'error' && <p className="m-0 text-sm text-rosa">{t('No se pudo guardar. Intentá de nuevo.')}</p>}
+      <Boton variante="borde">{estado === 'guardando' ? t('Guardando…') : t('Guardar perfil')}</Boton>
     </form>
   );
 }
@@ -427,7 +424,7 @@ function CambiarImagen({
     <div className="flex min-w-0 flex-1 flex-col gap-1">
       <div className="flex flex-wrap gap-x-3 gap-y-1">
         <label className="cursor-pointer text-sm font-bold text-rosa underline">
-          {estado === 'subiendo' ? 'Guardando…' : tiene ? textoCambiar : textoSubir}
+          {estado === 'subiendo' ? t('Guardando…') : tiene ? textoCambiar : textoSubir}
           <input
             type="file"
             accept="image/*"
@@ -445,7 +442,7 @@ function CambiarImagen({
         )}
       </div>
       <span className="text-xs text-ink-soft">{ayuda}</span>
-      {estado === 'error' && <span className="text-xs text-rosa">No se pudo guardar la imagen. Probá con otra.</span>}
+      {estado === 'error' && <span className="text-xs text-rosa">{t('No se pudo guardar la imagen. Probá con otra.')}</span>}
     </div>
   );
 }
@@ -453,14 +450,14 @@ function CambiarImagen({
 function CambiarContrasena() {
   const [abierto, setAbierto] = useState(false);
   const [listo, setListo] = useState(false);
-  if (listo) return <p className="m-0 text-sm font-bold text-rosa">Guardamos tu contraseña. La próxima vez entrá con tu correo y esa contraseña.</p>;
+  if (listo) return <p className="m-0 text-sm font-bold text-rosa">{t('Guardamos tu contraseña. La próxima vez entrá con tu correo y esa contraseña.')}</p>;
   if (!abierto)
     return (
       <button type="button" className="self-start text-sm font-bold text-rosa underline" onClick={() => setAbierto(true)}>
-        Crear o cambiar tu contraseña
+        {t('Crear o cambiar tu contraseña')}
       </button>
     );
-  return <NuevaContrasena titulo="Crear o cambiar tu contraseña" onListo={() => setListo(true)} />;
+  return <NuevaContrasena titulo={t('Crear o cambiar tu contraseña')} onListo={() => setListo(true)} />;
 }
 
 type ModoIngreso = 'entrar' | 'crear' | 'olvide' | 'enlace';
@@ -484,7 +481,7 @@ export function Ingreso({ modoEjemplo }: { modoEjemplo: boolean }) {
     e.preventDefault();
     setError('');
     if (modo === 'crear' && contrasena !== repetida) {
-      setError('Las contraseñas no coinciden.');
+      setError(t('Las contraseñas no coinciden.'));
       return;
     }
     setEstado('enviando');
@@ -506,7 +503,7 @@ export function Ingreso({ modoEjemplo }: { modoEjemplo: boolean }) {
     } catch (err) {
       const m = String((err as Error)?.message ?? err);
       setEstado('error');
-      setError(
+      setError(t(
         m === 'ya_registrado'
           ? 'Ese correo ya tiene cuenta. Entrá con tu contraseña o tocá “¿Olvidaste tu contraseña?”.'
           : /invalid login credentials/i.test(m)
@@ -516,24 +513,24 @@ export function Ingreso({ modoEjemplo }: { modoEjemplo: boolean }) {
               : /password should be at least|weak/i.test(m)
                 ? 'La contraseña es muy corta: usá al menos 8 caracteres.'
                 : 'No pudimos completar el pedido. Revisá los datos e intentá de nuevo en unos minutos.',
-      );
+      ));
     }
   };
 
   if (estado === 'correo') {
-    const texto =
+    const texto = t(
       modo === 'crear'
         ? 'Te mandamos un correo para confirmar tu dirección. Es solo esta vez: después entrás con tu correo y tu contraseña.'
         : modo === 'olvide'
           ? 'Te mandamos un correo con un enlace para elegir una contraseña nueva.'
-          : 'Te mandamos un enlace para entrar. Abrilo desde este mismo dispositivo.';
+          : 'Te mandamos un enlace para entrar. Abrilo desde este mismo dispositivo.');
     return (
       <div className="flex flex-col gap-3 rounded-lg bg-magenta-light p-4 text-rosa">
-        <b className="text-lg">Revisá tu correo</b>
+        <b className="text-lg">{t('Revisá tu correo')}</b>
         <p className="m-0 text-sm text-ink">
-          {texto} Lo mandamos a <b>{email}</b>. Si no llega en unos minutos, mirá la carpeta de spam.
+          {texto} {t('Lo mandamos a')} <b>{email}</b>. {t('Si no llega en unos minutos, mirá la carpeta de spam.')}
         </p>
-        <button className="self-start text-sm font-bold underline" onClick={() => cambiarModo('entrar')}>Volver</button>
+        <button className="self-start text-sm font-bold underline" onClick={() => cambiarModo('entrar')}>{t('Volver')}</button>
       </div>
     );
   }
@@ -552,24 +549,24 @@ export function Ingreso({ modoEjemplo }: { modoEjemplo: boolean }) {
               onClick={() => cambiarModo(m)}
               className={`rounded-md py-2 text-[12px] font-extrabold uppercase tracking-wider ${modo === m ? 'bg-magenta text-white' : 'text-ink-soft'}`}
             >
-              {m === 'entrar' ? 'Ya tengo cuenta' : 'Crear cuenta'}
+              {m === 'entrar' ? t('Ya tengo cuenta') : t('Crear cuenta')}
             </button>
           ))}
         </div>
       )}
       {modo === 'olvide' && (
-        <p className="m-0 text-sm text-ink-soft">Escribí tu correo y te mandamos un enlace para elegir una contraseña nueva.</p>
+        <p className="m-0 text-sm text-ink-soft">{t('Escribí tu correo y te mandamos un enlace para elegir una contraseña nueva.')}</p>
       )}
       {modo === 'enlace' && (
-        <p className="m-0 text-sm text-ink-soft">Te mandamos un enlace para entrar sin contraseña. Abrilo desde este mismo dispositivo.</p>
+        <p className="m-0 text-sm text-ink-soft">{t('Te mandamos un enlace para entrar sin contraseña. Abrilo desde este mismo dispositivo.')}</p>
       )}
       <label className={etiqueta}>
-        Correo
-        <input type="email" required autoComplete="email" className={campo} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nombre@organizacion.org" />
+        {t('Correo')}
+        <input type="email" required autoComplete="email" className={campo} value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('nombre@organizacion.org')} />
       </label>
       {conContrasena && (
         <label className={etiqueta}>
-          Contraseña
+          {t('Contraseña')}
           <CampoContrasena
             autoComplete={modo === 'crear' ? 'new-password' : 'current-password'}
             value={contrasena}
@@ -579,15 +576,15 @@ export function Ingreso({ modoEjemplo }: { modoEjemplo: boolean }) {
       )}
       {modo === 'crear' && (
         <label className={etiqueta}>
-          Repetí la contraseña
+          {t('Repetí la contraseña')}
           <CampoContrasena autoComplete="new-password" value={repetida} onChange={setRepetida} />
-          <span className="text-xs font-normal text-ink-soft">Al menos 8 caracteres. La primera vez te llega un correo para confirmar tu dirección.</span>
+          <span className="text-xs font-normal text-ink-soft">{t('Al menos 8 caracteres. La primera vez te llega un correo para confirmar tu dirección.')}</span>
         </label>
       )}
-      {modoEjemplo && <p className="m-0 text-xs text-naranja-dark">En modo ejemplo no se manda ningún correo.</p>}
+      {modoEjemplo && <p className="m-0 text-xs text-naranja-dark">{t('En modo ejemplo no se manda ningún correo.')}</p>}
       {error && <p className="m-0 text-sm text-rosa">{error}</p>}
       <Boton>
-        {estado === 'enviando'
+        {t(estado === 'enviando'
           ? 'Un momento…'
           : modo === 'entrar'
             ? 'Entrar'
@@ -595,21 +592,21 @@ export function Ingreso({ modoEjemplo }: { modoEjemplo: boolean }) {
               ? 'Crear cuenta'
               : modo === 'olvide'
                 ? 'Mandarme el enlace'
-                : 'Mandarme el enlace para entrar'}
+                : 'Mandarme el enlace para entrar')}
       </Boton>
       <div className="flex flex-col items-start gap-1.5 text-sm">
         {modo === 'entrar' && (
-          <button type="button" className="font-bold text-rosa underline" onClick={() => cambiarModo('olvide')}>¿Olvidaste tu contraseña? (o todavía no tenés)</button>
+          <button type="button" className="font-bold text-rosa underline" onClick={() => cambiarModo('olvide')}>{t('¿Olvidaste tu contraseña? (o todavía no tenés)')}</button>
         )}
         {modo !== 'enlace' && (
-          <button type="button" className="text-ink-soft underline" onClick={() => cambiarModo('enlace')}>Entrar con un enlace por correo, sin contraseña</button>
+          <button type="button" className="text-ink-soft underline" onClick={() => cambiarModo('enlace')}>{t('Entrar con un enlace por correo, sin contraseña')}</button>
         )}
         {(modo === 'olvide' || modo === 'enlace') && (
-          <button type="button" className="text-ink-soft underline" onClick={() => cambiarModo('entrar')}>Volver a entrar con contraseña</button>
+          <button type="button" className="text-ink-soft underline" onClick={() => cambiarModo('entrar')}>{t('Volver a entrar con contraseña')}</button>
         )}
       </div>
       <p className="m-0 text-xs text-ink-soft">
-        Solo guardamos tu correo para que puedas entrar. Nunca se muestra en la app.
+        {t('Solo guardamos tu correo para que puedas entrar. Nunca se muestra en la app.')}
       </p>
     </form>
   );
@@ -625,7 +622,7 @@ export function NuevaContrasena({ titulo, onListo }: { titulo: string; onListo: 
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
     if (c1 !== c2) {
-      setError('Las contraseñas no coinciden.');
+      setError(t('Las contraseñas no coinciden.'));
       return;
     }
     setGuardando(true);
@@ -637,7 +634,7 @@ export function NuevaContrasena({ titulo, onListo }: { titulo: string; onListo: 
       onListo(true);
     } catch (err) {
       const m = String((err as Error)?.message ?? err);
-      setError(/should be different/i.test(m) ? 'Es la misma contraseña que ya tenías.' : 'No se pudo guardar. Probá con otra contraseña de al menos 8 caracteres.');
+      setError(t(/should be different/i.test(m) ? 'Es la misma contraseña que ya tenías.' : 'No se pudo guardar. Probá con otra contraseña de al menos 8 caracteres.'));
     } finally {
       setGuardando(false);
     }
@@ -647,15 +644,15 @@ export function NuevaContrasena({ titulo, onListo }: { titulo: string; onListo: 
     <form onSubmit={enviar} className="flex flex-col gap-3 rounded-lg border border-line p-3.5">
       <b className="text-rosa">{titulo}</b>
       <label className={etiqueta}>
-        Contraseña nueva
+        {t('Contraseña nueva')}
         <CampoContrasena autoComplete="new-password" value={c1} onChange={setC1} />
       </label>
       <label className={etiqueta}>
-        Repetila
+        {t('Repetila')}
         <CampoContrasena autoComplete="new-password" value={c2} onChange={setC2} />
       </label>
       {error && <p className="m-0 text-sm text-rosa">{error}</p>}
-      <Boton variante="borde">{guardando ? 'Guardando…' : 'Guardar contraseña'}</Boton>
+      <Boton variante="borde">{guardando ? t('Guardando…') : t('Guardar contraseña')}</Boton>
     </form>
   );
 }
@@ -683,7 +680,7 @@ function SinOrganizacion({
   return (
     <div className="flex flex-col gap-4">
       <p className="m-0 text-sm text-ink-soft">
-        Hola, <b className="text-ink">{email}</b>. ¿Tu organización ya está en la red?
+        {t('Hola,')} <b className="text-ink">{email}</b>. {t('¿Tu organización ya está en la red?')}
       </p>
       <div className="grid grid-cols-3 rounded-lg bg-panel p-1" role="tablist">
         {(['unirme', 'nueva', 'independiente'] as const).map((m) => (
@@ -694,26 +691,26 @@ function SinOrganizacion({
             onClick={() => setModo(m)}
             className={`rounded-md px-1 py-2 text-[12px] font-extrabold uppercase tracking-wider ${modo === m ? 'bg-magenta text-white shadow-sm' : 'text-ink-soft'}`}
           >
-            {m === 'unirme' ? 'Ya está en la red' : m === 'nueva' ? 'Registrar una nueva' : 'Sin organización'}
+            {t(m === 'unirme' ? 'Ya está en la red' : m === 'nueva' ? 'Registrar una nueva' : 'Sin organización')}
           </button>
         ))}
       </div>
       {modo === 'unirme' ? (
         <form onSubmit={pedir} className="flex flex-col gap-4">
           <label className={etiqueta}>
-            Elegí tu organización
+            {t('Elegí tu organización')}
             <select required className={campo} value={elegida} onChange={(e) => setElegida(e.target.value)}>
-              <option value="" disabled>Elegí…</option>
+              <option value="" disabled>{t('Elegí…')}</option>
               {[...organizaciones].sort((a, b) => a.nombre.localeCompare(b.nombre)).map((o) => (
                 <option key={o.id} value={o.id}>{o.nombre} ({o.pais})</option>
               ))}
             </select>
           </label>
           <p className="m-0 text-xs text-ink-soft">
-            Le avisamos a la organización: alguien de su equipo (o Akãhatã) confirma que formás parte. Van a ver tu correo.
+            {t('Le avisamos a la organización: alguien de su equipo (o Akãhatã) confirma que formás parte. Van a ver tu correo.')}
           </p>
-          <Boton>{enviando ? 'Enviando…' : 'Pedir sumarme'}</Boton>
-          <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>Salir</button>
+          <Boton>{enviando ? t('Enviando…') : t('Pedir sumarme')}</Boton>
+          <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>{t('Salir')}</button>
         </form>
       ) : modo === 'nueva' ? (
         <AltaOrganizacion email={email} onCrear={onCrear} onSalir={onSalir} />
@@ -741,39 +738,38 @@ function AltaIndependiente({ perfil, onPedir, onSalir }: { perfil: Perfil; onPed
   return (
     <form onSubmit={enviar} className="flex flex-col gap-4">
       <p className="m-0 text-sm text-ink-soft">
-        Para activistas, académicas, periodistas y otras personas que trabajan en derechos humanos sin una organización. El
-        equipo de Akãhatã revisa cada pedido antes de abrirte la Red, el chat y el foro.
+        {t('Para activistas, académicas, periodistas y otras personas que trabajan en derechos humanos sin una organización. El equipo de Akãhatã revisa cada pedido antes de abrirte la Red, el chat y el foro.')}
       </p>
       <label className={etiqueta}>
-        Cómo querés que te vean
-        <input required className={campo} maxLength={80} value={p.nombre_visible} onChange={(e) => cambiar('nombre_visible', e.target.value)} placeholder="Tu nombre o un apodo" />
-        <span className="text-xs font-normal text-ink-soft">Con este nombre firmás en el chat y en el foro.</span>
+        {t('Cómo querés que te vean')}
+        <input required className={campo} maxLength={80} value={p.nombre_visible} onChange={(e) => cambiar('nombre_visible', e.target.value)} placeholder={t('Tu nombre o un apodo')} />
+        <span className="text-xs font-normal text-ink-soft">{t('Con este nombre firmás en el chat y en el foro.')}</span>
       </label>
       <label className={etiqueta}>
-        Cómo te presentás
+        {t('Cómo te presentás')}
         <select required className={campo} value={p.se_presenta} onChange={(e) => cambiar('se_presenta', e.target.value)}>
-          <option value="" disabled>Elegí…</option>
-          {COMO_SE_PRESENTA.map((x) => <option key={x}>{x}</option>)}
+          <option value="" disabled>{t('Elegí…')}</option>
+          {COMO_SE_PRESENTA.map((x) => <option key={x} value={x}>{t(x)}</option>)}
         </select>
       </label>
       <label className={etiqueta}>
-        País
+        {t('País')}
         <input required className={campo} maxLength={60} value={p.pais} onChange={(e) => cambiar('pais', e.target.value)} />
       </label>
       <label className={etiqueta}>
-        Contale a Akãhatã en qué trabajás
-        <textarea required className={campo} rows={3} maxLength={400} value={p.presentacion} onChange={(e) => cambiar('presentacion', e.target.value)} placeholder="Temas, espacios donde participaste, con quiénes trabajás… Si alguien de la red te conoce, nombrala." />
+        {t('Contale a Akãhatã en qué trabajás')}
+        <textarea required className={campo} rows={3} maxLength={400} value={p.presentacion} onChange={(e) => cambiar('presentacion', e.target.value)} placeholder={t('Temas, espacios donde participaste, con quiénes trabajás… Si alguien de la red te conoce, nombrala.')} />
       </label>
       <label className="flex items-start gap-2.5 text-sm text-ink">
         <input type="checkbox" className="mt-1 size-4 accent-rosa" checked={p.visible_en_red} onChange={(e) => cambiar('visible_en_red', e.target.checked)} />
-        <span><b>Aparecer en la red</b> cuando te aprueben. Lo podés cambiar después.</span>
+        <span><b>{t('Aparecer en la red')}</b> {t('cuando te aprueben. Lo podés cambiar después.')}</span>
       </label>
       <label className="flex items-start gap-2.5 text-sm text-ink">
         <input type="checkbox" className="mt-1 size-4 accent-rosa" checked={p.acepta_mensajes} onChange={(e) => cambiar('acepta_mensajes', e.target.checked)} />
-        <span><b>Recibir mensajes privados</b> dentro de la app. Nadie ve tu correo.</span>
+        <span><b>{t('Recibir mensajes privados')}</b> {t('dentro de la app. Nadie ve tu correo.')}</span>
       </label>
-      <Boton>{enviando ? 'Enviando…' : 'Pedir entrar a la red'}</Boton>
-      <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>Salir</button>
+      <Boton>{enviando ? t('Enviando…') : t('Pedir entrar a la red')}</Boton>
+      <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>{t('Salir')}</button>
     </form>
   );
 }
@@ -786,7 +782,7 @@ function SumarmeAUnaOrganizacion({ organizaciones, onPedirUnirme }: { organizaci
   if (!abierto)
     return (
       <button type="button" className="self-start text-sm font-bold text-rosa underline" onClick={() => setAbierto(true)}>
-        Ahora formo parte de una organización de la red
+        {t('Ahora formo parte de una organización de la red')}
       </button>
     );
   return (
@@ -798,16 +794,16 @@ function SumarmeAUnaOrganizacion({ organizaciones, onPedirUnirme }: { organizaci
       className="flex flex-col gap-3 rounded-lg border border-line p-3.5"
     >
       <label className={etiqueta}>
-        Elegí tu organización
+        {t('Elegí tu organización')}
         <select required className={campo} value={elegida} onChange={(e) => setElegida(e.target.value)}>
-          <option value="" disabled>Elegí…</option>
+          <option value="" disabled>{t('Elegí…')}</option>
           {[...organizaciones].sort((a, b) => a.nombre.localeCompare(b.nombre)).map((o) => (
             <option key={o.id} value={o.id}>{o.nombre} ({o.pais})</option>
           ))}
         </select>
       </label>
-      <p className="m-0 text-xs text-ink-soft">Cuando te acepten, pasás a escribir con el nombre de la organización.</p>
-      <Boton variante="borde">Pedir sumarme</Boton>
+      <p className="m-0 text-xs text-ink-soft">{t('Cuando te acepten, pasás a escribir con el nombre de la organización.')}</p>
+      <Boton variante="borde">{t('Pedir sumarme')}</Boton>
     </form>
   );
 }
@@ -816,8 +812,8 @@ function AltaOrganizacion({ email, onCrear, onSalir }: { email: string; onCrear:
   const [org, setOrg] = useState<NuevaOrganizacion>({ nombre: '', pais: '', temas: [], ofrece: '', necesita: '' });
   const [guardando, setGuardando] = useState(false);
   const cambiar = (k: keyof NuevaOrganizacion, v: string | string[]) => setOrg({ ...org, [k]: v });
-  const alternarTema = (t: string) =>
-    cambiar('temas', org.temas.includes(t) ? org.temas.filter((x) => x !== t) : [...org.temas, t]);
+  const alternarTema = (tema: string) =>
+    cambiar('temas', org.temas.includes(tema) ? org.temas.filter((x) => x !== tema) : [...org.temas, tema]);
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
@@ -832,50 +828,49 @@ function AltaOrganizacion({ email, onCrear, onSalir }: { email: string; onCrear:
   return (
     <form onSubmit={enviar} className="flex flex-col gap-4">
       <p className="m-0 text-sm text-ink-soft">
-        Contanos de tu organización (vas a quedar como <b className="text-ink">{email}</b>). El equipo de Akãhatã la
-        revisa antes de sumarla a la red.
+        {t('Contanos de tu organización (vas a quedar como')} <b className="text-ink">{email}</b>).{' '}
+        {t('El equipo de Akãhatã la revisa antes de sumarla a la red.')}
       </p>
       <label className={etiqueta}>
-        Nombre de la organización o colectiva
+        {t('Nombre de la organización o colectiva')}
         <input required className={campo} value={org.nombre} onChange={(e) => cambiar('nombre', e.target.value)} />
       </label>
       <label className={etiqueta}>
-        País
+        {t('País')}
         <input required className={campo} value={org.pais} onChange={(e) => cambiar('pais', e.target.value)} />
       </label>
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-        <legend className="mb-1 text-[13px] font-bold">Temas en los que trabajan</legend>
+        <legend className="mb-1 text-[13px] font-bold">{t('Temas en los que trabajan')}</legend>
         <div className="flex flex-wrap gap-1.5">
-          {TEMAS.map((t) => {
-            const activo = org.temas.includes(t);
+          {TEMAS.map((tema) => {
+            const activo = org.temas.includes(tema);
             return (
               <button
                 type="button"
-                key={t}
+                key={tema}
                 aria-pressed={activo}
-                onClick={() => alternarTema(t)}
+                onClick={() => alternarTema(tema)}
                 className={`rounded-full border-2 px-3 py-1 text-xs font-bold ${activo ? 'border-rosa bg-magenta text-white' : 'border-line text-ink-soft'}`}
               >
-                {t}
+                {t(tema)}
               </button>
             );
           })}
         </div>
       </fieldset>
       <label className={etiqueta}>
-        Qué pueden ofrecer a la red
-        <input className={campo} value={org.ofrece} onChange={(e) => cambiar('ofrece', e.target.value)} placeholder="Ej.: experiencia en EPU, datos de casos" />
+        {t('Qué pueden ofrecer a la red')}
+        <input className={campo} value={org.ofrece} onChange={(e) => cambiar('ofrece', e.target.value)} placeholder={t('Ej.: experiencia en EPU, datos de casos')} />
       </label>
       <label className={etiqueta}>
-        Qué necesitan de la red
-        <input className={campo} value={org.necesita} onChange={(e) => cambiar('necesita', e.target.value)} placeholder="Ej.: traducción, contactos en Ginebra" />
+        {t('Qué necesitan de la red')}
+        <input className={campo} value={org.necesita} onChange={(e) => cambiar('necesita', e.target.value)} placeholder={t('Ej.: traducción, contactos en Ginebra')} />
       </label>
       <p className="m-0 text-xs text-ink-soft">
-        No pedimos nombres de personas ni direcciones. Si trabajan en un contexto de riesgo, pueden usar un nombre
-        genérico.
+        {t('No pedimos nombres de personas ni direcciones. Si trabajan en un contexto de riesgo, pueden usar un nombre genérico.')}
       </p>
-      <Boton>{guardando ? 'Enviando…' : 'Enviar para aprobación'}</Boton>
-      <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>Salir</button>
+      <Boton>{guardando ? t('Enviando…') : t('Enviar para aprobación')}</Boton>
+      <button type="button" className="text-sm font-bold text-ink-soft underline" onClick={onSalir}>{t('Salir')}</button>
     </form>
   );
 }

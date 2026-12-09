@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { Oportunidad, Organizacion, Sistema } from '../types';
 import { diasHasta, enlaceImagen } from '../lib/datos';
 import { descargarIcs, enlaceGoogle, type Evento } from '../lib/calendario';
+import { cambiarIdioma, idioma, t } from '../lib/idioma';
 
 /** Enlace para mostrar una imagen privada (foto o logo), o null mientras carga o si no hay. */
 export function useImagen(ruta: string | null, version: string | null | undefined): string | null {
@@ -27,14 +28,14 @@ export function EtiquetaSistema({ sistema, mecanismo }: { sistema: Sistema; meca
         : 'bg-naranja-light text-naranja-dark';
   return (
     <span className={`rounded px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider ${estilo}`}>
-      {sistema} · {mecanismo}
+      {t(sistema)} · {mecanismo}
     </span>
   );
 }
 
 export function Plazo({ fecha }: { fecha: string }) {
   const d = diasHasta(fecha);
-  const texto = d < 0 ? 'Cerrada' : d === 0 ? 'Cierra hoy' : `Cierra en ${d} ${d === 1 ? 'día' : 'días'}`;
+  const texto = d < 0 ? t('Cerrada') : d === 0 ? t('Cierra hoy') : d === 1 ? t('Cierra en 1 día') : t('Cierra en {n} días', { n: d });
   return (
     <span className={`ml-auto text-[13px] font-bold tabular-nums ${d <= 14 ? 'text-rosa' : 'text-ink-soft'}`}>
       {texto}
@@ -102,11 +103,11 @@ export function TarjetaOportunidad({
       </div>
       <h3 className="m-0 text-base font-extrabold leading-snug text-rosa">{o.titulo}</h3>
       <div className="text-sm text-ink-soft">
-        {o.pais} · {o.tema}
+        {o.pais} · {t(o.tema)}
       </div>
       {sumadas.length <= 1 && (
         <div className="self-start rounded bg-naranja-light px-2 py-1 text-[13px] font-bold text-naranja-dark">
-          Pocas organizaciones de la red aportan acá. Tu agenda hace falta.
+          {t('Pocas organizaciones de la red aportan acá. Tu agenda hace falta.')}
         </div>
       )}
       <div className="flex items-center gap-1.5 text-[13px] text-ink-soft">
@@ -117,11 +118,11 @@ export function TarjetaOportunidad({
                 <Iniciales key={s.id} org={s} />
               ))}
             </span>
-            {n} {n === 1 ? 'organización se sumó' : 'organizaciones se sumaron'}
-            {incluyeMia && ' · incluida la tuya'}
+            {n} {n === 1 ? t('organización se sumó') : t('organizaciones se sumaron')}
+            {incluyeMia && ' · ' + t('incluida la tuya')}
           </>
         ) : (
-          'Nadie se sumó todavía'
+          t('Nadie se sumó todavía')
         )}
       </div>
     </button>
@@ -144,7 +145,7 @@ export function AgregarAlCalendario({ evento, chico = false }: { evento: Evento;
             : 'w-full rounded border-2 border-rosa px-4 py-3 text-[13px] font-extrabold uppercase tracking-widest text-rosa'
         }
       >
-        Agregar a mi calendario
+        {t('Agregar a mi calendario')}
       </button>
       {abierto && (
         <div className="flex flex-wrap gap-2">
@@ -159,7 +160,7 @@ export function AgregarAlCalendario({ evento, chico = false }: { evento: Evento;
               setAbierto(false);
             }}
           >
-            Celular, Apple u Outlook (.ics)
+            {t('Celular, Apple u Outlook (.ics)')}
           </button>
         </div>
       )}
@@ -171,12 +172,12 @@ export function AgregarAlCalendario({ evento, chico = false }: { evento: Evento;
 export function AvisoSeguridad({ donde }: { donde: 'red' | 'privado' }) {
   return (
     <div className="rounded-lg border border-naranja/60 bg-naranja-light/40 px-3 py-2.5 text-[13px] leading-snug">
-      <b className="text-naranja-dark">Cuidá lo que compartís.</b>{' '}
+      <b className="text-naranja-dark">{t('Cuidá lo que compartís.')}</b>{' '}
       {donde === 'red'
-        ? 'Lo leen todas las organizaciones de la red y no está cifrado de punta a punta.'
-        : 'Lo leen solo ustedes dos, pero no está cifrado de punta a punta.'}{' '}
-      No pongas nombres de personas en riesgo, direcciones, datos de casos ni estrategias sensibles. Para eso usá{' '}
-      <a href="https://signal.org/es/" target="_blank" rel="noopener noreferrer" className="font-bold text-rosa underline">Signal</a>.
+        ? t('Lo leen todas las organizaciones de la red y no está cifrado de punta a punta.')
+        : t('Lo leen solo ustedes dos, pero no está cifrado de punta a punta.')}{' '}
+      {t('No pongas nombres de personas en riesgo, direcciones, datos de casos ni estrategias sensibles. Para eso usá')}{' '}
+      <a href={idioma() === 'en' ? 'https://signal.org/' : 'https://signal.org/es/'} target="_blank" rel="noopener noreferrer" className="font-bold text-rosa underline">Signal</a>.
     </div>
   );
 }
@@ -192,9 +193,32 @@ export function SelloAkahata() {
     >
       <img src={import.meta.env.BASE_URL + 'logo-akahata.png'} alt="Akãhatã" className="h-20 w-auto" />
       <span className="max-w-[150px] text-[13px] font-bold leading-snug text-[#2e0526]">
-        Una iniciativa de Akãhatã.
+        {t('Una iniciativa de Akãhatã.')}
         <span className="mt-1 block text-[#a30d5f] underline">akahataorg.org</span>
       </span>
     </a>
+  );
+}
+
+/** Selector de idioma: castellano o inglés. La elección queda guardada en el dispositivo. */
+export function SelectorIdioma({ claro = false }: { claro?: boolean }) {
+  const actual = idioma();
+  const base = claro ? 'border-white/70 text-white' : 'border-line text-ink-soft';
+  return (
+    <div role="group" aria-label={t('Idioma')} className={`flex flex-none overflow-hidden rounded-full border text-[11px] font-extrabold ${base}`}>
+      {(['es', 'en'] as const).map((i) => (
+        <button
+          key={i}
+          type="button"
+          lang={i}
+          aria-pressed={actual === i}
+          title={i === 'es' ? 'Castellano' : 'English'}
+          onClick={() => cambiarIdioma(i)}
+          className={`px-2 py-1 uppercase ${actual === i ? (claro ? 'bg-white text-magenta' : 'bg-magenta text-white') : ''}`}
+        >
+          {i}
+        </button>
+      ))}
+    </div>
   );
 }
