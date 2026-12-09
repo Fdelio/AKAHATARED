@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { TIPOS_APORTE, type Oportunidad, type Organizacion, type Participacion, type PersonaRed } from '../types';
 import { diasHasta } from '../lib/datos';
 import { Iniciales, useImagen } from './ui';
+import { t } from '../lib/idioma';
 
 interface Props {
   organizaciones: Organizacion[];
@@ -26,7 +27,7 @@ export default function RedView(props: Props) {
   return (
     <div className="flex flex-col gap-3">
       <div className="grid grid-cols-2 rounded-lg bg-panel p-1" role="tablist">
-        {([['orgs', `Organizaciones (${props.organizaciones.length})`], ['personas', `Personas (${otras})`]] as const).map(([id, t]) => (
+        {([['orgs', `${t('Organizaciones')} (${props.organizaciones.length})`], ['personas', `${t('Personas')} (${otras})`]] as const).map(([id, etiqueta]) => (
           <button
             key={id}
             role="tab"
@@ -34,7 +35,7 @@ export default function RedView(props: Props) {
             onClick={() => setPestana(id)}
             className={`rounded-md py-2 text-[12px] font-extrabold uppercase tracking-wider ${pestana === id ? 'bg-magenta text-white' : 'text-ink-soft'}`}
           >
-            {t}
+            {etiqueta}
           </button>
         ))}
       </div>
@@ -51,7 +52,7 @@ function Personas({ personas, organizaciones, usuariaId, apareceEnRed, onEscribi
     const o = p.organizacion_id ? orgPorId.get(p.organizacion_id) : undefined;
     if (o) return `${o.nombre} (${o.pais})`;
     if (p.organizacion_id) return '';
-    return [p.se_presenta || 'Independiente', p.pais].filter(Boolean).join(', ');
+    return [p.se_presenta ? t(p.se_presenta) : t('Independiente'), p.pais].filter(Boolean).join(', ');
   };
   const q = busqueda.trim().toLowerCase();
   const lista = personas
@@ -63,18 +64,18 @@ function Personas({ personas, organizaciones, usuariaId, apareceEnRed, onEscribi
     <>
       {!apareceEnRed && (
         <div className="flex flex-col gap-1.5 rounded-lg bg-naranja-light p-3.5 text-sm text-naranja-dark">
-          <b>Todavía no aparecés en esta lista.</b>
-          <span className="text-ink">Completá tu perfil y elegí si querés aparecer y recibir mensajes. Tu correo nunca se muestra.</span>
-          <button className="self-start font-bold text-rosa underline" onClick={onCompletarPerfil}>Completar mi perfil</button>
+          <b>{t('Todavía no aparecés en esta lista.')}</b>
+          <span className="text-ink">{t('Completá tu perfil y elegí si querés aparecer y recibir mensajes. Tu correo nunca se muestra.')}</span>
+          <button className="self-start font-bold text-rosa underline" onClick={onCompletarPerfil}>{t('Completar mi perfil')}</button>
         </div>
       )}
       <p className="m-0 text-sm text-ink-soft">
-        Personas de las organizaciones de la red y personas independientes (activistas, académicas, periodistas) que eligieron aparecer. Para contactarlas, escribiles dentro de la app.
+        {t('Personas de las organizaciones de la red y personas independientes (activistas, académicas, periodistas) que eligieron aparecer. Para contactarlas, escribiles dentro de la app.')}
       </p>
       <input
         type="search"
         className="w-full rounded border-2 border-line px-3 py-2 text-[15px] focus:border-rosa focus:outline-none"
-        placeholder="Buscar por nombre, organización, país o tema"
+        placeholder={t('Buscar por nombre, organización, país o tema')}
         value={busqueda}
         onChange={(e) => setBusqueda(e.target.value)}
       />
@@ -90,17 +91,17 @@ function Personas({ personas, organizaciones, usuariaId, apareceEnRed, onEscribi
               {p.presentacion && <span className="text-[13px] leading-snug">{p.presentacion}</span>}
               {p.acepta_mensajes ? (
                 <button className="mt-1 self-start rounded-full bg-magenta px-3 py-1 text-xs font-extrabold text-white" onClick={() => onEscribir(p.id)}>
-                  Escribir
+                  {t('Escribir')}
                 </button>
               ) : (
-                <span className="text-xs text-ink-soft">No recibe mensajes privados</span>
+                <span className="text-xs text-ink-soft">{t('No recibe mensajes privados')}</span>
               )}
             </div>
           </div>
         );
       })}
       {lista.length === 0 && (
-        <p className="m-0 text-sm text-ink-soft">{q ? 'No encontramos personas con esa búsqueda.' : 'Todavía nadie completó su perfil para aparecer.'}</p>
+        <p className="m-0 text-sm text-ink-soft">{q ? t('No encontramos personas con esa búsqueda.') : t('Todavía nadie completó su perfil para aparecer.')}</p>
       )}
     </>
   );
@@ -125,20 +126,20 @@ function Organizaciones({ organizaciones, participaciones, oportunidades, miOrg,
   return (
     <>
       <p className="m-0 text-sm text-ink-soft">
-        {organizaciones.length} organizaciones en {new Set(organizaciones.map((o) => o.pais)).size} países
-        {enviados > 0 && <> · {enviados} {enviados === 1 ? 'documento enviado' : 'documentos enviados'}</>}. Cada una elige qué muestra.
+        {t('{orgs} organizaciones en {paises} países', { orgs: organizaciones.length, paises: new Set(organizaciones.map((o) => o.pais)).size })}
+        {enviados > 0 && <> · {enviados} {enviados === 1 ? t('documento enviado') : t('documentos enviados')}</>}. {t('Cada una elige qué muestra.')}
       </p>
 
       <div className="flex flex-col gap-1.5 rounded-lg bg-magenta-light p-3.5 text-sm">
-        <b className="text-rosa">¿Preparan un informe sombra, una contribución o un reporte?</b>
-        <span>Akãhatã puede acompañarlas en la redacción, la revisión o la traducción.</span>
-        <button className="self-start font-bold text-rosa underline" onClick={onPedirApoyo}>Pedir acompañamiento</button>
+        <b className="text-rosa">{t('¿Preparan un informe sombra, una contribución o un reporte?')}</b>
+        <span>{t('Akãhatã puede acompañarlas en la redacción, la revisión o la traducción.')}</span>
+        <button className="self-start font-bold text-rosa underline" onClick={onPedirApoyo}>{t('Pedir acompañamiento')}</button>
       </div>
 
       <input
         type="search"
         className="w-full rounded border-2 border-line px-3 py-2 text-[15px] focus:border-rosa focus:outline-none"
-        placeholder="Buscar por nombre, país o tema"
+        placeholder={t('Buscar por nombre, país o tema')}
         value={busqueda}
         onChange={(e) => setBusqueda(e.target.value)}
       />
@@ -154,23 +155,23 @@ function Organizaciones({ organizaciones, participaciones, oportunidades, miOrg,
               <div key={o.id} className="flex gap-3 border-b border-line py-3 last:border-b-0">
                 <Iniciales org={o} grande />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <b>{o.nombre}{o.id === miOrg && <span className="font-semibold text-ink-soft"> (tu organización)</span>}</b>
-                  {o.temas.length > 0 && <span className="text-[13px] text-ink-soft">{o.temas.join(', ')}</span>}
+                  <b>{o.nombre}{o.id === miOrg && <span className="font-semibold text-ink-soft"> ({t('tu organización')})</span>}</b>
+                  {o.temas.length > 0 && <span className="text-[13px] text-ink-soft">{o.temas.map((x) => t(x)).join(', ')}</span>}
                   {(o.ofrece || o.necesita) && (
                     <div className="flex flex-wrap gap-1.5">
-                      {o.ofrece && <span className="rounded-full bg-ok-light px-2 py-0.5 text-xs font-bold text-ok">Ofrece: {o.ofrece}</span>}
-                      {o.necesita && <span className="rounded-full bg-naranja-light px-2 py-0.5 text-xs font-bold text-naranja-dark">Necesita: {o.necesita}</span>}
+                      {o.ofrece && <span className="rounded-full bg-ok-light px-2 py-0.5 text-xs font-bold text-ok">{t('Ofrece:')} {o.ofrece}</span>}
+                      {o.necesita && <span className="rounded-full bg-naranja-light px-2 py-0.5 text-xs font-bold text-naranja-dark">{t('Necesita:')} {o.necesita}</span>}
                     </div>
                   )}
                   {enCurso.length > 0 && (
-                    <Lista titulo="Trabajando en">
+                    <Lista titulo={t('Trabajando en')}>
                       {enCurso.map((p) => (
                         <Item key={p.oportunidad_id} p={p} o={opPorId.get(p.oportunidad_id)!} onAbrir={onAbrir} />
                       ))}
                     </Lista>
                   )}
                   {hechos.length > 0 && (
-                    <Lista titulo="Lo que enviaron">
+                    <Lista titulo={t('Lo que enviaron')}>
                       {hechos.map((p) => (
                         <Item key={p.oportunidad_id} p={p} o={opPorId.get(p.oportunidad_id)!} onAbrir={onAbrir} hecho />
                       ))}
@@ -182,7 +183,7 @@ function Organizaciones({ organizaciones, participaciones, oportunidades, miOrg,
           })}
         </section>
       ))}
-      {lista.length === 0 && <p className="m-0 text-sm text-ink-soft">No encontramos organizaciones con esa búsqueda.</p>}
+      {lista.length === 0 && <p className="m-0 text-sm text-ink-soft">{t('No encontramos organizaciones con esa búsqueda.')}</p>}
     </>
   );
 }
@@ -201,15 +202,15 @@ function Item({ p, o, onAbrir, hecho = false }: { p: Participacion; o: Oportunid
   return (
     <li className="text-[13px] leading-snug">
       {hecho ? '✓ ' : '• '}
-      {p.tipo_aporte && <b>{TIPOS_APORTE[p.tipo_aporte]}: </b>}
+      {p.tipo_aporte && <b>{t(TIPOS_APORTE[p.tipo_aporte])}: </b>}
       {abierta ? (
         <a className="text-rosa underline" href={'#op-' + o.id} onClick={(e) => { e.preventDefault(); onAbrir(o.id); }}>{o.titulo}</a>
       ) : (
         <span>{o.titulo}</span>
       )}
-      {p.enlace && <> · <a className="font-bold text-rosa" href={p.enlace} target="_blank" rel="noreferrer">ver documento</a></>}
-      {p.visibilidad === 'solo_akahata' && <span className="text-ink-soft"> (solo Akãhatã lo ve)</span>}
-      {p.resultado && <div className="mt-0.5 border-l-2 border-line pl-2 text-ink-soft">Resultado: {p.resultado}</div>}
+      {p.enlace && <> · <a className="font-bold text-rosa" href={p.enlace} target="_blank" rel="noreferrer">{t('ver documento')}</a></>}
+      {p.visibilidad === 'solo_akahata' && <span className="text-ink-soft"> ({t('solo Akãhatã lo ve')})</span>}
+      {p.resultado && <div className="mt-0.5 border-l-2 border-line pl-2 text-ink-soft">{t('Resultado:')} {p.resultado}</div>}
     </li>
   );
 }

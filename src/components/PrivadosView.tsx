@@ -4,6 +4,7 @@ import type { MensajePrivado, Organizacion, PersonaRed } from '../types';
 import * as datos from '../lib/datos';
 import { Avatar } from './RedView';
 import { AvisoSeguridad } from './ui';
+import { localeFechas, t } from '../lib/idioma';
 
 interface Props {
   privados: MensajePrivado[];
@@ -19,7 +20,7 @@ interface Props {
 }
 
 const hora = (iso: string) =>
-  new Date(iso).toLocaleString('es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  new Date(iso).toLocaleString(localeFechas(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 export default function PrivadosView({ privados, usuariaId, personaId, personas, organizaciones, puedeEscribir, onAbrir, onCambio, onAviso }: Props) {
   const [extra, setExtra] = useState<{ id: string; nombre_visible: string; organizacion_id: string | null; foto_en?: string | null }[]>([]);
@@ -37,7 +38,7 @@ export default function PrivadosView({ privados, usuariaId, personaId, personas,
     const p = personas.find((x) => x.id === id) ?? extra.find((x) => x.id === id);
     const o = p?.organizacion_id ? orgPorId.get(p.organizacion_id) : undefined;
     return {
-      nombre: p?.nombre_visible ?? 'Persona de la red',
+      nombre: p?.nombre_visible ?? t('Persona de la red'),
       org: o?.nombre ?? null,
       acepta: personas.find((x) => x.id === id)?.acepta_mensajes ?? false,
       foto_en: p?.foto_en ?? null,
@@ -67,7 +68,7 @@ export default function PrivadosView({ privados, usuariaId, personaId, personas,
     return (
       <div className="flex flex-col gap-2">
         <p className="m-0 flex items-center gap-1.5 text-sm text-ink-soft">
-          Para escribirle a alguien nuevo, buscala en Red → Personas.
+          {t('Para escribirle a alguien nuevo, buscala en Red → Personas.')}
         </p>
         <AvisoSeguridad donde="privado" />
         {lista.map(([id, ms]) => {
@@ -84,7 +85,7 @@ export default function PrivadosView({ privados, usuariaId, personaId, personas,
                 </span>
                 {q.org && <span className="text-[12px] text-ink-soft">{q.org}</span>}
                 <span className={`truncate text-[13px] ${nuevos ? 'font-bold text-ink' : 'text-ink-soft'}`}>
-                  {ultimo.de === usuariaId && 'Vos: '}{ultimo.texto}
+                  {ultimo.de === usuariaId && t('Vos:') + ' '}{ultimo.texto}
                 </span>
               </div>
               {nuevos > 0 && (
@@ -93,7 +94,7 @@ export default function PrivadosView({ privados, usuariaId, personaId, personas,
             </button>
           );
         })}
-        {lista.length === 0 && <p className="m-0 text-sm text-ink-soft">Todavía no tenés mensajes privados.</p>}
+        {lista.length === 0 && <p className="m-0 text-sm text-ink-soft">{t('Todavía no tenés mensajes privados.')}</p>}
       </div>
     );
   }
@@ -113,7 +114,7 @@ export default function PrivadosView({ privados, usuariaId, personaId, personas,
       onCambio();
     } catch (err) {
       console.error(err);
-      onAviso('No se pudo enviar el mensaje');
+      onAviso(t('No se pudo enviar el mensaje'));
     } finally {
       setEnviando(false);
     }
@@ -122,7 +123,7 @@ export default function PrivadosView({ privados, usuariaId, personaId, personas,
   return (
     <div className="flex flex-col gap-3">
       <button onClick={() => onAbrir(null)} className="flex items-center gap-1 self-start text-sm font-bold text-rosa">
-        <ArrowLeft size={16} /> Mensajes privados
+        <ArrowLeft size={16} /> {t('Mensajes privados')}
       </button>
       <div className="flex items-center gap-3 rounded-lg border border-line p-3">
         <Avatar nombre={q.nombre} perfilId={personaId} foto_en={q.foto_en} />
@@ -142,7 +143,7 @@ export default function PrivadosView({ privados, usuariaId, personaId, personas,
             </div>
           );
         })}
-        {conversacion.length === 0 && <p className="m-0 text-sm text-ink-soft">Escribile para presentarte. Solo lo ven ustedes dos.</p>}
+        {conversacion.length === 0 && <p className="m-0 text-sm text-ink-soft">{t('Escribile para presentarte. Solo lo ven ustedes dos.')}</p>}
         <div ref={fin} />
       </div>
       {habilitado ? (
@@ -153,15 +154,15 @@ export default function PrivadosView({ privados, usuariaId, personaId, personas,
             maxLength={4000}
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
-            placeholder="Escribí un mensaje"
+            placeholder={t('Escribí un mensaje')}
           />
           <button disabled={enviando || !texto.trim()} className="rounded bg-magenta px-4 font-extrabold text-white disabled:opacity-50">
-            Enviar
+            {t('Enviar')}
           </button>
         </form>
       ) : (
         <p className="m-0 text-sm text-ink-soft">
-          {puedeEscribir ? 'Esta persona no recibe mensajes privados.' : 'Podés escribir cuando Akãhatã apruebe tu ingreso a la red.'}
+          {puedeEscribir ? t('Esta persona no recibe mensajes privados.') : t('Podés escribir cuando Akãhatã apruebe tu ingreso a la red.')}
         </p>
       )}
     </div>

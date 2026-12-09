@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Mensaje, Oportunidad, Organizacion } from '../types';
 import * as datos from '../lib/datos';
 import { AvisoSeguridad, Iniciales } from './ui';
+import { localeFechas, t } from '../lib/idioma';
 
 interface Props {
   /** null = sala general. */
@@ -19,7 +20,7 @@ interface Props {
 }
 
 const hora = (iso: string) =>
-  new Date(iso).toLocaleString('es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  new Date(iso).toLocaleString(localeFechas(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 export default function ChatView({ sala, oportunidades, organizaciones, miOrg, enLaRed, usuariaId, revisora, onCambiarSala, onAviso }: Props) {
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
@@ -61,7 +62,7 @@ export default function ChatView({ sala, oportunidades, organizaciones, miOrg, e
       await cargar();
     } catch (err) {
       console.error(err);
-      onAviso('No se pudo enviar. Intentá de nuevo.');
+      onAviso(t('No se pudo enviar. Intentá de nuevo.'));
     } finally {
       setEnviando(false);
     }
@@ -71,10 +72,10 @@ export default function ChatView({ sala, oportunidades, organizaciones, miOrg, e
     try {
       await datos.borrarMensaje(id);
       await cargar();
-      onAviso('Mensaje borrado');
+      onAviso(t('Mensaje borrado'));
     } catch (err) {
       console.error(err);
-      onAviso('No se pudo borrar.');
+      onAviso(t('No se pudo borrar.'));
     }
   };
 
@@ -84,13 +85,13 @@ export default function ChatView({ sala, oportunidades, organizaciones, miOrg, e
     <div className="flex flex-col gap-3">
       <AvisoSeguridad donde="red" />
       <label className="flex flex-col gap-1 text-[13px] font-bold">
-        Conversación
+        {t('Conversación')}
         <select
           className="w-full rounded border-2 border-line bg-tarjeta px-3 py-2.5 text-[15px] focus:border-rosa focus:outline-none"
           value={sala ?? ''}
           onChange={(e) => onCambiarSala(e.target.value || null)}
         >
-          <option value="">Sala general de la red</option>
+          <option value="">{t('Sala general de la red')}</option>
           {salas.map((o) => (
             <option key={o.id} value={o.id}>
               {o.titulo.length > 60 ? o.titulo.slice(0, 58) + '…' : o.titulo}
@@ -100,17 +101,17 @@ export default function ChatView({ sala, oportunidades, organizaciones, miOrg, e
         </select>
       </label>
       <p className="m-0 text-[13px] text-ink-soft">
-        {actual
+        {t(actual
           ? 'Para coordinar esta oportunidad: quién escribe qué, informes conjuntos, reuniones.'
-          : 'Para toda la red. Los mensajes van firmados con el nombre de la organización, no de la persona (las personas independientes firman con su nombre).'}{' '}
-        Solo lo ven las organizaciones y personas aprobadas y Akãhatã.
+          : 'Para toda la red. Los mensajes van firmados con el nombre de la organización, no de la persona (las personas independientes firman con su nombre).')}{' '}
+        {t('Solo lo ven las organizaciones y personas aprobadas y Akãhatã.')}
       </p>
 
       <div className="flex flex-col gap-2.5 rounded-lg bg-panel p-3">
-        {mensajes.length === 0 && <p className="m-0 text-sm text-ink-soft">Todavía no hay mensajes. Escribí el primero.</p>}
+        {mensajes.length === 0 && <p className="m-0 text-sm text-ink-soft">{t('Todavía no hay mensajes. Escribí el primero.')}</p>}
         {mensajes.map((m) => {
           const org = m.organizacion_id ? orgPorId.get(m.organizacion_id) : undefined;
-          const firma = m.organizacion_id ? org?.nombre ?? 'Organización' : m.firma || 'Persona independiente';
+          const firma = m.organizacion_id ? org?.nombre ?? t('Organización') : m.firma || t('Persona independiente');
           const propia = m.organizacion_id ? m.organizacion_id === miOrg : m.autor === usuariaId;
           const puedeBorrar = !m.borrado && (m.autor === usuariaId || revisora);
           return (
@@ -124,7 +125,7 @@ export default function ChatView({ sala, oportunidades, organizaciones, miOrg, e
                 <div className={`whitespace-pre-wrap break-words ${m.borrado ? 'italic text-ink-soft' : ''}`}>{m.texto}</div>
                 {puedeBorrar && (
                   <button className="mt-1 text-[11px] font-bold text-ink-soft underline" onClick={() => borrar(m.id)}>
-                    Borrar{revisora && m.autor !== usuariaId ? ' (moderación)' : ''}
+                    {t('Borrar')}{revisora && m.autor !== usuariaId ? ` (${t('moderación')})` : ''}
                   </button>
                 )}
               </div>
@@ -140,7 +141,7 @@ export default function ChatView({ sala, oportunidades, organizaciones, miOrg, e
             rows={2}
             maxLength={2000}
             className="flex-1 rounded border-2 border-line px-3 py-2 text-[15px] focus:border-rosa focus:outline-none"
-            placeholder="Escribí un mensaje…"
+            placeholder={t('Escribí un mensaje…')}
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             onKeyDown={(e) => {
@@ -151,11 +152,11 @@ export default function ChatView({ sala, oportunidades, organizaciones, miOrg, e
             }}
           />
           <button disabled={enviando || !texto.trim()} className="rounded bg-magenta px-4 text-[13px] font-extrabold uppercase text-white disabled:opacity-50">
-            Enviar
+            {t('Enviar')}
           </button>
         </form>
       ) : (
-        <p className="m-0 text-sm text-ink-soft">Cuando Akãhatã apruebe tu ingreso a la red vas a poder escribir.</p>
+        <p className="m-0 text-sm text-ink-soft">{t('Cuando Akãhatã apruebe tu ingreso a la red vas a poder escribir.')}</p>
       )}
     </div>
   );
