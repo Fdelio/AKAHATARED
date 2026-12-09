@@ -58,6 +58,15 @@ export interface Perfil {
 
 export const COMO_SE_PRESENTA = ['Activista', 'Académica', 'Periodista', 'Otra'];
 
+/** Cuenta creada que todavía no eligió organización ni pidió entrar sola. Solo lo ve Akãhatã. */
+export interface CuentaSinCompletar {
+  id: string;
+  email: string;
+  creado_en: string;
+  confirmada: boolean;
+  ultimo_ingreso: string | null;
+}
+
 /** Persona que pidió entrar a la red sin organización. Solo lo ve Akãhatã. */
 export interface IndependientePorRevisar {
   id: string;

@@ -3,7 +3,7 @@
  * base real; si no, trabaja en memoria con los datos de ejemplo.
  */
 import type {
-  Comentario, IndependientePorRevisar, MensajePrivado, Perfil, PersonaDeMiOrg, PersonaRed, EstadoPedido, EstadoRevision, Mensaje, Noticia, NuevaNoticia, NuevaOportunidad, NuevaOrganizacion, NuevoPedido, Oportunidad, Organizacion, Participacion,
+  Comentario, CuentaSinCompletar, IndependientePorRevisar, MensajePrivado, Perfil, PersonaDeMiOrg, PersonaRed, EstadoPedido, EstadoRevision, Mensaje, Noticia, NuevaNoticia, NuevaOportunidad, NuevaOrganizacion, NuevoPedido, Oportunidad, Organizacion, Participacion,
   NuevaSesion, PedidoApoyo, Sesion, SesionOrgano, SolicitudUnion, Trabajo, Visibilidad,
 } from '../types';
 import { Capacitor } from '@capacitor/core';
@@ -713,6 +713,17 @@ export async function cancelarIndependiente() {
     const { error } = await supabase.from('perfiles').update({ independiente: null }).eq('id', s.session?.user.id ?? '');
     if (error) throw error;
   }
+}
+
+/** Para Akãhatã: cuentas que no terminaron el registro (sin organización ni pedido). */
+export async function listarCuentasSinCompletar(): Promise<CuentaSinCompletar[]> {
+  if (supabase) {
+    const { data, error } = await supabase.rpc('cuentas_sin_completar');
+    // Si la base todavía no tiene la función, no se muestra nada.
+    if (error) return [];
+    return data as CuentaSinCompletar[];
+  }
+  return [];
 }
 
 /** Para Akãhatã: personas que piden entrar sin organización. */

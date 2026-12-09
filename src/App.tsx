@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Building2, CheckCheck, House, MessagesSquare, Network, Newspaper, Radio, UserRound } from 'lucide-react';
 import type {
   EstadoRevision, Noticia, NuevaNoticia, NuevaOportunidad, NuevaOrganizacion, NuevaSesion, NuevoPedido, Oportunidad, Organizacion, Pantalla, Participacion, PedidoApoyo, Sesion,
-  SesionOrgano, SolicitudUnion, Visibilidad, MensajePrivado, PersonaRed, PersonaDeMiOrg, IndependientePorRevisar, Perfil,
+  SesionOrgano, SolicitudUnion, Visibilidad, MensajePrivado, PersonaRed, PersonaDeMiOrg, IndependientePorRevisar, CuentaSinCompletar, Perfil,
 } from './types';
 import * as datos from './lib/datos';
 import { modoEjemplo } from './lib/supabaseClient';
@@ -91,6 +91,7 @@ export default function App() {
   const [personasRed, setPersonasRed] = useState<PersonaRed[]>([]);
   const [privados, setPrivados] = useState<MensajePrivado[]>([]);
   const [independientes, setIndependientes] = useState<IndependientePorRevisar[]>([]);
+  const [sinCompletar, setSinCompletar] = useState<CuentaSinCompletar[]>([]);
   /** Volvió del correo para elegir una contraseña nueva. */
   const [recuperando, setRecuperando] = useState(false);
 
@@ -101,7 +102,7 @@ export default function App() {
       const conOrg = !!s?.organizacion?.aprobada;
       // Parte de la red: organización aprobada o persona independiente aprobada.
       const enRed = conOrg || (!s?.organizacion && s?.independiente === 'aprobada');
-      const [ops, pend, orgs, orgsPend, parts, cal, peds, sols, pers, nots, notsPend, coms, red, privs, inds] = await Promise.all([
+      const [ops, pend, orgs, orgsPend, parts, cal, peds, sols, pers, nots, notsPend, coms, red, privs, inds, sinComp] = await Promise.all([
         datos.listarOportunidades('publicada'),
         revisora ? datos.listarOportunidades('pendiente') : [],
         s ? datos.listarOrganizaciones(true) : [],
@@ -117,8 +118,10 @@ export default function App() {
         enRed || revisora ? datos.listarPersonasDeLaRed() : [],
         s ? datos.listarMensajesPrivados() : [],
         revisora ? datos.listarIndependientesPorRevisar() : [],
+        revisora ? datos.listarCuentasSinCompletar() : [],
       ]);
       setIndependientes(inds);
+      setSinCompletar(sinComp);
       setPersonasRed(red);
       setPrivados(privs);
       setNoticias(nots);
@@ -576,6 +579,7 @@ export default function App() {
             onEditar={(id) => ir('editar-' + id)}
             onAprobarOrg={(id, ok) => ejecutar(() => datos.aprobarOrganizacion(id, ok), ok ? 'Organización aprobada' : 'Organización rechazada')}
             independientes={independientes}
+            sinCompletar={sinCompletar}
             onRevisarIndependiente={(id, ok) =>
               ejecutar(() => datos.revisarIndependiente(id, ok), ok ? 'Persona aprobada' : 'Pedido rechazado')
             }
