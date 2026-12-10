@@ -18,6 +18,7 @@ import PrivadosView from './components/PrivadosView';
 import { NuevaContrasena } from './components/CuentaView';
 import BienvenidaView from './components/BienvenidaView';
 import NoticiasView, { NotaView } from './components/NoticiasView';
+import { repartirFotos } from './components/PortadaNoticia';
 import NotaForm from './components/NotaForm';
 import { Boton, SelectorIdioma, useImagen } from './components/ui';
 import { cambiarIdioma, idioma, t, useIdioma } from './lib/idioma';
@@ -291,6 +292,8 @@ export default function App() {
     }
   };
 
+  // Misma foto en la lista y en la nota, sin repetir entre noticias seguidas del mismo tema.
+  repartirFotos(noticias);
   const notaAbierta = ruta.notaId ? [...noticias, ...noticiasPendientes].find((n) => n.id === ruta.notaId) : undefined;
   const abierta = ruta.oportunidadId ? oportunidades.find((o) => o.id === ruta.oportunidadId) : undefined;
   const [titulo, subtitulo] = abierta

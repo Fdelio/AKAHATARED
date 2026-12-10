@@ -70,31 +70,52 @@ export function temaDe(titulo: string) {
 
 /**
  * Fotos libres de Unsplash (licencia Unsplash: uso gratis, sin atribución obligatoria),
+ * de América Latina cuando se puede y SIN carteles ni textos (pedido de Fer: coherencia),
  * servidas desde su CDN. Para sumar una: abrir la foto en unsplash.com y copiar el
  * "photo-…" de la dirección de la imagen.
  */
 const FOTOS: Record<Tema, string[]> = {
-  lgbti: ['1566835770430-27dde2eb4367', '1561057160-ce83b1bd72f4', '1573339584805-6ed85958b6e8', '1628538060442-0e54be1d2497'],
-  mujeres: ['1523609831130-b5d649e73372', '1633354577213-e64866b8a778', '1564663546430-46192ce6be42', '1772419143941-85207398389c', '1633354582314-9a15261c9287', '1651789823336-e36ae707350b'],
-  ninez: ['1599234034603-7d3b1849ce93', '1641736047654-48c2546fcf19', 'flagged/photo-1574967779066-61fb8aa1f7bf'],
+  lgbti: ['1762372473479-3036448f35c5', '1637631531662-cea0fb4b1d97', '1566835770430-27dde2eb4367', '1628538060442-0e54be1d2497', '1516119555254-e3b36f4b6769', '1667846786818-573a6842452e'],
+  mujeres: ['1783254118596-17e5d34eff1d', '1727817314297-a9c00f8b4f55', '1642294534944-358d5d81f024', '1783660107893-aa8554a9bc39'],
+  ninez: ['1519074598089-6436475c7f8f', '1583202806174-ab03e16760d5', '1672957357534-63c32b77eab1', '1586489588191-efbd59ce6451', '1559912302-82df1ba6e641', '1641736047654-48c2546fcf19', '1599234034603-7d3b1849ce93'],
   discapacidad: ['1570793005299-c091be91bbad', '1565615833231-e8c91a38a012', '1559059321-9ffbe351e08a'],
-  indigenas: ['1760726361546-dcf52a0bb5da', '1759366033145-572be989e3a1', '1760726356114-92dfc3fbb8fb', '1760726417903-3abeefe2a088', '1599234032928-51b690214c8f'],
+  indigenas: ['1759366033145-572be989e3a1', '1760726356114-92dfc3fbb8fb', '1760726417903-3abeefe2a088', '1599234032928-51b690214c8f'],
   agua: ['1542013936693-884638332954', '1538300342682-cf57afb97285'],
   ambiente: ['1769794254118-5094c4d1a773', '1769794305664-cfb57957246f', '1593069567131-53a0614dde1d', '1591081658714-f576fb7ea3ed'],
-  migracion: ['1638716449908-071aab1304dd', '1559733711-1b689ab44236', '1759487677794-f27f6ba8a9f7'],
-  salud: ['1758575514475-2a84975db58e', '1765896387387-0538bc9f997e', '1624727828489-a1e03b79bba8'],
-  expresion: ['1698795635824-241edc32eccd', '1485579149621-3123dd979885', '1757465184729-3422ef2b812c'],
-  economia: ['1759411353885-c7b084e1347a', '1717108905116-81d074addec3', '1783513113196-626ac50b7560', '1777846880906-7fed39eef24f'],
-  memoria: ['1647497443859-8e62d0ae0e17', '1647497443737-09ac01441bc4', '1765123952757-7240c84659c0'],
+  migracion: ['1732633270597-a5e128aed94c', '1559733711-1b689ab44236', '1638716449908-071aab1304dd', '1605000797499-95a51c5269ae'],
+  salud: ['1765896387387-0538bc9f997e', '1624727828489-a1e03b79bba8'],
+  expresion: ['1485579149621-3123dd979885', '1757465184729-3422ef2b812c', '1521424159246-e4a66f267e4b'],
+  economia: ['1717108905116-81d074addec3', '1783513113196-626ac50b7560', '1777846880906-7fed39eef24f'],
+  memoria: ['1476900164809-ff19b8ae5968', '1516874195056-d83a2cac03a4', '1633368516160-feaa83f981dd', '1667619354433-d29c7abd8814', '1555883451-aeb2991f0a9e'],
   justicia: ['1603644448048-28a7e5122f0a', '1483600516620-7254872369ae', '1780445333332-3abb7dde9ad1'],
-  general: ['1763811939454-e7e6ec3394ee', '1775492783108-5714035b298b', '1775492783040-9ebacb1f7861', '1651715897469-c02e0e4b70e8'],
+  general: ['1662321791202-f7b0a54f9121', '1763811939454-e7e6ec3394ee', '1775492783108-5714035b298b', '1775492783040-9ebacb1f7861'],
 };
+
+/** Foto ya repartida para cada noticia (ver repartirFotos). */
+const asignadas = new Map<string, string>();
+
+/**
+ * Reparte las fotos en orden de publicación: dentro de cada tema van rotando,
+ * así dos noticias seguidas del mismo tema no repiten foto. Las más viejas
+ * conservan la suya cuando llegan noticias nuevas.
+ */
+export function repartirFotos(noticias: Noticia[]) {
+  const vistas: Partial<Record<Tema, number>> = {};
+  [...noticias]
+    .sort((a, b) => a.publicada_en.localeCompare(b.publicada_en) || a.id.localeCompare(b.id))
+    .forEach((n) => {
+      const { tema } = temaDe(n.titulo);
+      const i = vistas[tema] ?? 0;
+      vistas[tema] = i + 1;
+      asignadas.set(n.id, FOTOS[tema][i % FOTOS[tema].length]);
+    });
+}
 
 export function fotoDe(n: Noticia, tema: Tema) {
   const lista = FOTOS[tema];
-  const id = lista[semilla(n.id) % lista.length];
+  const id = asignadas.get(n.id) ?? lista[semilla(n.id) % lista.length];
   const ruta = id.includes('/') ? id : `photo-${id}`;
-  return `https://images.unsplash.com/${ruta}?w=800&h=400&fit=crop&auto=format&q=70`;
+  return `https://images.unsplash.com/${ruta}?w=800&h=400&fit=crop&crop=faces,edges&auto=format&q=70`;
 }
 
 /** Número estable a partir del id, para que cada nota tenga su propia composición. */
