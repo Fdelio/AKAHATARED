@@ -224,3 +224,23 @@ export function PortadaIlustrada({ n, alto }: { n: Noticia; alto: string }) {
     </div>
   );
 }
+
+/** Búsqueda en Unsplash sugerida según el tema del título (para el formulario de edición). */
+const BUSQUEDA: Record<Tema, string> = {
+  lgbti: 'bandera arcoiris', mujeres: 'mujeres latinoamerica', ninez: 'niños latinoamerica', discapacidad: 'silla de ruedas',
+  indigenas: 'pueblos indigenas', agua: 'agua', ambiente: 'amazonia', migracion: 'migrantes', salud: 'salud latinoamerica',
+  expresion: 'periodismo', economia: 'mercado latinoamerica', memoria: 'velas memoria', justicia: 'tribunal', general: 'america latina',
+};
+
+export function busquedaUnsplash(titulo: string) {
+  return `https://unsplash.com/es/s/fotos/${encodeURIComponent(BUSQUEDA[temaDe(titulo).tema])}`;
+}
+
+/**
+ * Si pegan el enlace de la PÁGINA de una foto de Unsplash (unsplash.com/es/fotos/…-ID),
+ * lo pasamos al enlace que muestra la imagen. Cualquier otro enlace queda igual.
+ */
+export function enlaceDeImagen(url: string) {
+  const m = url.trim().match(/^https?:\/\/(?:www\.)?unsplash\.com\/(?:[a-z-]+\/)?(?:photos|fotos)\/(?:[^/?#]*-)?([A-Za-z0-9_-]{11})(?:[/?#].*)?$/);
+  return m ? `https://unsplash.com/photos/${m[1]}/download?w=1200` : url;
+}
