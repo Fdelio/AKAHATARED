@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react';
 import type { Noticia, NuevaNoticia, Sistema, TipoNoticia } from '../types';
 import { Boton } from './ui';
 import { campo, etiqueta } from './CuentaView';
+import { busquedaUnsplash, enlaceDeImagen } from './PortadaNoticia';
+import { ExternalLink } from 'lucide-react';
 
 interface Props {
   /** Si viene, se edita esta noticia; si no, Akãhatã escribe una nota nueva. */
@@ -27,7 +29,7 @@ export default function NotaForm({ inicial, onGuardar, onCancelar }: Props) {
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
     setGuardando(true);
-    await onGuardar({ ...n, url: n.url?.trim() || null, imagen_url: n.imagen_url?.trim() || null }, publicar);
+    await onGuardar({ ...n, url: n.url?.trim() || null, imagen_url: n.imagen_url?.trim() ? enlaceDeImagen(n.imagen_url) : null }, publicar);
     setGuardando(false);
   };
 
@@ -79,12 +81,27 @@ export default function NotaForm({ inicial, onGuardar, onCancelar }: Props) {
           <input type="url" className={campo} value={n.url ?? ''} onChange={(e) => cambiar('url', e.target.value)} placeholder="https://…" />
         </label>
       </div>
-      <label className={etiqueta}>
-        Imagen (enlace, opcional)
-        <input type="url" className={campo} value={n.imagen_url ?? ''} onChange={(e) => cambiar('imagen_url', e.target.value)} placeholder="https://…/foto.jpg" />
-        <span className="text-xs font-normal text-ink-soft">Si queda vacío, la noticia lleva una ilustración con los colores de Akãhatã.</span>
-      </label>
-      {n.imagen_url && <img src={n.imagen_url} alt="" referrerPolicy="no-referrer" className="aspect-video w-full rounded-lg object-cover" />}
+      <div className="flex flex-col gap-2">
+        <label className={etiqueta}>
+          Imagen (enlace, opcional)
+          <input type="url" className={campo} value={n.imagen_url ?? ''} onChange={(e) => cambiar('imagen_url', e.target.value)} placeholder="https://…" />
+        </label>
+        <a
+          href={busquedaUnsplash(n.titulo)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 self-start rounded border-2 border-rosa px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-rosa"
+        >
+          Buscar foto en Unsplash <ExternalLink size={14} />
+        </a>
+        <span className="text-xs font-normal text-ink-soft">
+          Elegí una foto sin carteles ni textos (evitá las "Unsplash+", que son pagas), copiá el enlace de la página o de la imagen y pegalo arriba.
+          Si queda vacío, la noticia lleva una foto automática según su tema.
+        </span>
+      </div>
+      {n.imagen_url && (
+        <img src={enlaceDeImagen(n.imagen_url)} alt="" referrerPolicy="no-referrer" className="aspect-video w-full rounded-lg object-cover" />
+      )}
       <label className="flex items-center gap-2 text-sm font-bold">
         <input type="checkbox" className="size-4 accent-rosa" checked={publicar} onChange={(e) => setPublicar(e.target.checked)} />
         Publicar en Noticias (si no, queda en Revisión)
