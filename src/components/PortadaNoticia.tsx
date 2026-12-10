@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Accessibility, Baby, Briefcase, Droplets, Earth, Feather, Footprints, HeartPulse, Leaf, Megaphone, Rainbow, Scale, Venus,
   type LucideIcon,
@@ -42,24 +43,58 @@ export function organismo(n: Noticia): Organismo {
   return porSistema || { sigla: fuente.split('·')[0].trim() || 'DDHH', nombre: fuente };
 }
 
-/** Tema de la noticia según palabras del título: un ícono que ayuda a reconocerla. */
-const TEMAS: { busca: RegExp; Icono: LucideIcon }[] = [
-  { busca: /LGBT|trans\b|diversidad sexual|orientaci[oó]n sexual|identidad de g[eé]nero/i, Icono: Rainbow },
-  { busca: /mujer|g[eé]nero|feminici|violencia sexual|reproductiv|aborto|esteriliza/i, Icono: Venus },
-  { busca: /ni[ñn]as?\b|ni[ñn]ez|adolescen|infancia|imputabilidad/i, Icono: Baby },
-  { busca: /discapacidad/i, Icono: Accessibility },
-  { busca: /ind[ií]gena|afrodescend|originari|quilombola/i, Icono: Feather },
-  { busca: /\bagua\b/i, Icono: Droplets },
-  { busca: /clim|ambient|amazon|bosque|extractiv|miner/i, Icono: Leaf },
-  { busca: /migra|refugi|desplaza|asilo|frontera/i, Icono: Footprints },
-  { busca: /salud|vih|pandemia/i, Icono: HeartPulse },
-  { busca: /periodis|expresi[oó]n|defensor|protesta|libertad de prensa/i, Icono: Megaphone },
-  { busca: /econ[oó]mic|DESCA|empresa|banco|deuda|pobreza|trabaj/i, Icono: Briefcase },
-  { busca: /caso|corte|justicia|tortura|desaparici|detenci|cautelar|soluci[oó]n amistosa|sentencia|impunidad/i, Icono: Scale },
+/** Tema de la noticia según palabras del título: un ícono y un grupo de fotos. */
+type Tema =
+  | 'lgbti' | 'mujeres' | 'ninez' | 'discapacidad' | 'indigenas' | 'agua' | 'ambiente' | 'migracion'
+  | 'salud' | 'expresion' | 'economia' | 'memoria' | 'justicia' | 'general';
+
+const TEMAS: { busca: RegExp; tema: Tema; Icono: LucideIcon }[] = [
+  { busca: /LGBT|trans\b|diversidad sexual|orientaci[oó]n sexual|identidad de g[eé]nero/i, tema: 'lgbti', Icono: Rainbow },
+  { busca: /mujer|g[eé]nero|feminici|violencia sexual|reproductiv|aborto|esteriliza/i, tema: 'mujeres', Icono: Venus },
+  { busca: /ni[ñn]as?\b|ni[ñn]ez|adolescen|infancia|imputabilidad/i, tema: 'ninez', Icono: Baby },
+  { busca: /discapacidad/i, tema: 'discapacidad', Icono: Accessibility },
+  { busca: /ind[ií]gena|afrodescend|originari|quilombola/i, tema: 'indigenas', Icono: Feather },
+  { busca: /\bagua\b/i, tema: 'agua', Icono: Droplets },
+  { busca: /clim|ambient|amazon|bosque|extractiv|miner/i, tema: 'ambiente', Icono: Leaf },
+  { busca: /migra|refugi|desplaza|asilo|frontera/i, tema: 'migracion', Icono: Footprints },
+  { busca: /salud|vih|pandemia/i, tema: 'salud', Icono: HeartPulse },
+  { busca: /periodis|expresi[oó]n|defensor|protesta|libertad de prensa/i, tema: 'expresion', Icono: Megaphone },
+  { busca: /econ[oó]mic|DESCA|empresa|banco|deuda|pobreza|trabaj/i, tema: 'economia', Icono: Briefcase },
+  { busca: /desaparici|memoria|verdad|tortura|masacre|genocid/i, tema: 'memoria', Icono: Scale },
+  { busca: /caso|corte|justicia|detenci|cautelar|soluci[oó]n amistosa|sentencia|impunidad/i, tema: 'justicia', Icono: Scale },
 ];
 
-function temaDe(titulo: string): LucideIcon {
-  return TEMAS.find((x) => x.busca.test(titulo))?.Icono ?? Earth;
+export function temaDe(titulo: string) {
+  return TEMAS.find((x) => x.busca.test(titulo)) ?? { tema: 'general' as Tema, Icono: Earth };
+}
+
+/**
+ * Fotos libres de Unsplash (licencia Unsplash: uso gratis, sin atribución obligatoria),
+ * servidas desde su CDN. Para sumar una: abrir la foto en unsplash.com y copiar el
+ * "photo-…" de la dirección de la imagen.
+ */
+const FOTOS: Record<Tema, string[]> = {
+  lgbti: ['1566835770430-27dde2eb4367', '1561057160-ce83b1bd72f4', '1573339584805-6ed85958b6e8', '1628538060442-0e54be1d2497'],
+  mujeres: ['1523609831130-b5d649e73372', '1633354577213-e64866b8a778', '1564663546430-46192ce6be42', '1772419143941-85207398389c', '1633354582314-9a15261c9287', '1651789823336-e36ae707350b'],
+  ninez: ['1599234034603-7d3b1849ce93', '1641736047654-48c2546fcf19', 'flagged/photo-1574967779066-61fb8aa1f7bf'],
+  discapacidad: ['1570793005299-c091be91bbad', '1565615833231-e8c91a38a012', '1559059321-9ffbe351e08a'],
+  indigenas: ['1760726361546-dcf52a0bb5da', '1759366033145-572be989e3a1', '1760726356114-92dfc3fbb8fb', '1760726417903-3abeefe2a088', '1599234032928-51b690214c8f'],
+  agua: ['1542013936693-884638332954', '1538300342682-cf57afb97285'],
+  ambiente: ['1769794254118-5094c4d1a773', '1769794305664-cfb57957246f', '1593069567131-53a0614dde1d', '1591081658714-f576fb7ea3ed'],
+  migracion: ['1638716449908-071aab1304dd', '1559733711-1b689ab44236', '1759487677794-f27f6ba8a9f7'],
+  salud: ['1758575514475-2a84975db58e', '1765896387387-0538bc9f997e', '1624727828489-a1e03b79bba8'],
+  expresion: ['1698795635824-241edc32eccd', '1485579149621-3123dd979885', '1757465184729-3422ef2b812c'],
+  economia: ['1759411353885-c7b084e1347a', '1717108905116-81d074addec3', '1783513113196-626ac50b7560', '1777846880906-7fed39eef24f'],
+  memoria: ['1647497443859-8e62d0ae0e17', '1647497443737-09ac01441bc4', '1765123952757-7240c84659c0'],
+  justicia: ['1603644448048-28a7e5122f0a', '1483600516620-7254872369ae', '1780445333332-3abb7dde9ad1'],
+  general: ['1763811939454-e7e6ec3394ee', '1775492783108-5714035b298b', '1775492783040-9ebacb1f7861', '1651715897469-c02e0e4b70e8'],
+};
+
+export function fotoDe(n: Noticia, tema: Tema) {
+  const lista = FOTOS[tema];
+  const id = lista[semilla(n.id) % lista.length];
+  const ruta = id.includes('/') ? id : `photo-${id}`;
+  return `https://images.unsplash.com/${ruta}?w=800&h=400&fit=crop&auto=format&q=70`;
 }
 
 /** Número estable a partir del id, para que cada nota tenga su propia composición. */
@@ -118,26 +153,53 @@ function Fondo({ id }: { id: string }) {
   );
 }
 
-/**
- * Imagen de reemplazo para las noticias sin foto: un fondo artístico propio de cada nota,
- * la sigla del organismo que la emite y, si se pide, un ícono del tema.
- */
-export function PortadaIlustrada({ n, alto, conTema = true }: { n: Noticia; alto: string; conTema?: boolean }) {
-  const org = organismo(n);
-  const Icono = temaDe(n.titulo);
+/** Sigla del organismo sobre la imagen. */
+function Sello({ org, sobreFoto }: { org: Organismo; sobreFoto: boolean }) {
   const larga = org.sigla.length > 6;
+  if (sobreFoto) {
+    return (
+      <span className="absolute top-3 left-3 rounded bg-berenjena/85 px-2 py-1 text-[13px] font-black tracking-wide text-white backdrop-blur-sm">
+        {t(org.sigla)}
+      </span>
+    );
+  }
   return (
-    <div className={`${alto} relative isolate w-full overflow-hidden rounded-t-lg`} aria-hidden="true">
-      <Fondo id={n.id} />
-      <div className="absolute top-3.5 left-4 flex max-w-[70%] flex-col gap-1">
-        <span className={`${larga ? 'text-[26px]' : 'text-[34px]'} font-black leading-none tracking-tight text-white drop-shadow`}>{t(org.sigla)}</span>
-        <span className="text-[11px] font-bold uppercase leading-tight tracking-wider text-white/85 drop-shadow">{t(org.nombre)}</span>
-      </div>
-      {conTema && (
-        <span className="absolute bottom-3 left-4 flex size-11 items-center justify-center rounded-full bg-white/15 ring-2 ring-white/60 backdrop-blur-sm">
-          <Icono size={24} className="text-white" strokeWidth={2.2} />
-        </span>
+    <div className="absolute top-3.5 left-4 flex max-w-[70%] flex-col gap-1">
+      <span className={`${larga ? 'text-[26px]' : 'text-[34px]'} font-black leading-none tracking-tight text-white drop-shadow`}>{t(org.sigla)}</span>
+      <span className="text-[11px] font-bold uppercase leading-tight tracking-wider text-white/85 drop-shadow">{t(org.nombre)}</span>
+    </div>
+  );
+}
+
+/**
+ * Imagen de reemplazo para las noticias sin foto: una foto libre relacionada con el tema
+ * (según el título) con la sigla del organismo. Si la foto no carga, queda el dibujo
+ * con los colores de Akãhatã.
+ */
+export function PortadaIlustrada({ n, alto }: { n: Noticia; alto: string }) {
+  const [fallo, setFallo] = useState(false);
+  const org = organismo(n);
+  const { tema, Icono } = temaDe(n.titulo);
+  return (
+    <div className={`${alto} relative isolate w-full overflow-hidden rounded-t-lg bg-panel`} aria-hidden="true">
+      {fallo ? (
+        <>
+          <Fondo id={n.id} />
+          <span className="absolute bottom-3 left-4 flex size-11 items-center justify-center rounded-full bg-white/15 ring-2 ring-white/60 backdrop-blur-sm">
+            <Icono size={24} className="text-white" strokeWidth={2.2} />
+          </span>
+        </>
+      ) : (
+        <img
+          src={fotoDe(n, tema)}
+          alt=""
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setFallo(true)}
+          className="absolute inset-0 -z-10 size-full object-cover"
+        />
       )}
+      <Sello org={org} sobreFoto={!fallo} />
     </div>
   );
 }
