@@ -595,5 +595,5 @@ export const EN: Record<string, string> = {
   'Se abren cuando Akãhatã aprueba tu organización o tu ingreso como persona independiente.': 'They open once Akãhatã approves your organization or your entry as an independent person.',
   '¿Cómo me doy de baja?': 'How do I leave?',
   'En Cuenta, al final, está “Darme de baja”. Se borra tu cuenta de verdad.': 'At the bottom of Account there is “Leave”. Your account is really deleted.',
-  '¿Te quedó alguna duda? Escribile al equipo de Akãhatã a red@akahataorg.org.': 'Any other questions? Write to the Akãhatã team at red@akahataorg.org.',
+  '¿Te quedó alguna duda? Escribile al equipo de Akãhatã a ktrujillo@akahataorg.org.': 'Any other questions? Write to the Akãhatã team at ktrujillo@akahataorg.org.',
 };

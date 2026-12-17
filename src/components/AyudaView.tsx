@@ -79,7 +79,7 @@ export default function AyudaView({ onIrACuenta }: { onIrACuenta: () => void }) 
         </details>
       ))}
       <p className="m-0 mt-2 text-sm text-ink-soft">
-        {t('¿Te quedó alguna duda? Escribile al equipo de Akãhatã a red@akahataorg.org.')}
+        {t('¿Te quedó alguna duda? Escribile al equipo de Akãhatã a ktrujillo@akahataorg.org.')}
       </p>
       <Boton variante="borde" onClick={onIrACuenta}>{t('Ir a mi cuenta')}</Boton>
     </div>
