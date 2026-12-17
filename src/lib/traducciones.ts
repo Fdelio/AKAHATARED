@@ -102,7 +102,31 @@ export const EN: Record<string, string> = {
   'Cómo entrar': 'How to join',
   'Creá tu cuenta con tu correo y una contraseña (la primera vez confirmás el correo).':
     'Create your account with your email and a password (the first time you confirm your email).',
-  'Registrá tu organización, o sumate a la tuya si ya está en la red.': 'Register your organization, or join yours if it is already in the network.',
+  'Registrá tu organización, sumate a la tuya si ya está en la red, o pedí entrar como persona independiente.':
+    'Register your organization, join yours if it is already in the network, or ask to join as an independent person.',
+  'Una plataforma abierta de Akãhatã para seguir lo que pasa en los espacios multilaterales de derechos humanos, como la ONU, la OEA y el Mercosur, y para encontrar cómo participar en ellos.':
+    'An open platform by Akãhatã to follow what happens in multilateral human rights spaces, such as the UN, the OAS and Mercosur, and to find out how to take part in them.',
+  '¿A quiénes está dirigido?': 'Who is it for?',
+  'Es para quienes trabajan, o quieren trabajar, por los derechos humanos en América Latina: organizaciones de la sociedad civil, movimientos sociales, sindicales y comunitarios, redes y plataformas, colectivos, activistas, profesionales del derecho, personas del mundo académico y científico.':
+    'It is for anyone who works, or wants to work, for human rights in Latin America: civil society organizations, social, labor and community movements, networks and platforms, collectives, activists, legal professionals, and people from academia and science.',
+  'No hace falta tener experiencia en incidencia internacional ni pertenecer a una organización. Este espacio también está pensado para quienes quieren aprender cómo funcionan estos mecanismos y comenzar a involucrarse activamente en los espacios de promoción y defensa de los derechos humanos.':
+    'You do not need experience in international advocacy or to belong to an organization. This space is also meant for those who want to learn how these mechanisms work and start getting actively involved in spaces for the promotion and defense of human rights.',
+  'Su propósito es que nadie llegue en soledad a los espacios internacionales donde se debaten, construyen y defienden los derechos humanos: que puedas informarte, preparar tus informes y contribuciones, y encontrar con quién articular.':
+    'Its purpose is that nobody arrives alone at the international spaces where human rights are debated, built and defended: so you can stay informed, prepare your reports and contributions, and find others to work with.',
+  '¿Cómo funciona la Red?': 'How does the Network work?',
+  '¿Tu organización trabaja un tema y no sabés con quién aliarte? ¿Alguien más está en lo mismo en otro país? ¿Querés sumarte a un informe conjunto en vez de empezar de cero? En la Red lo averiguarás.':
+    'Does your organization work on an issue and you do not know who to ally with? Is someone else working on the same thing in another country? Would you like to join a joint report instead of starting from scratch? You will find out in the Network.',
+  'La Red es el espacio del Sonar para encontrarte con otras organizaciones y activistas que trabajan en los mismos temas y espacios que vos, y hacer trabajo conjunto.':
+    'The Network is the space in the Sonar to meet other organizations and activists working on the same issues and in the same spaces as you, and to work together.',
+  'En la Red, tu lucha encuentra eco. Ver ejemplos': 'In the Network, your struggle finds an echo. See examples',
+  'Si tu comunidad defiende su territorio y querés llevar el caso a la CIDH, ya sea con un pedido de audiencia o presentando información, encontrá a quienes ya lo hicieron o están preparando un pedido similar.':
+    'If your community is defending its territory and you want to take the case to the IACHR, whether by requesting a hearing or submitting information, find those who have already done it or are preparing a similar request.',
+  'Si tu sindicato o colectivo de trabajadorxs enfrenta precarización, conocé quién más está llevando estos temas a instancias como la OIT o al Comité de Derechos Económicos, Sociales y Culturales de ONU, sumá fuerzas para luchar de manera conjunta.':
+    'If your union or workers collective faces precarious conditions, find out who else is taking these issues to bodies such as the ILO or the UN Committee on Economic, Social and Cultural Rights, and join forces to fight together.',
+  'Si investigás o producís datos sobre una situación en tu país y querés que lleguen a mecanismos internacionales, sumate a quienes preparan informes y contribuciones, y aportá a la defensa y exigencia de derechos.':
+    'If you research or produce data on a situation in your country and want it to reach international mechanisms, join those preparing reports and contributions, and contribute to defending and demanding rights.',
+  'Si es la primera vez que te acercás a estos espacios, encontrá a alguien que ya los transitó y quiera acompañarte.':
+    'If this is your first time approaching these spaces, find someone who has already been through them and wants to accompany you.',
   'El equipo de Akãhatã la aprueba y ya podés participar.': 'The Akãhatã team approves it and you can start taking part.',
   'Ver noticias y oportunidades sin registrarme': 'See news and opportunities without signing up',
   'Pedimos pocos datos y cada organización elige qué es público.': 'We ask for very little data and each organization chooses what is public.',
