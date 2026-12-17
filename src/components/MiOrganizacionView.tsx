@@ -19,6 +19,7 @@ interface Props {
   onNombrarResponsable: (perfilId: string, si: boolean) => void;
   onAbrir: (id: string) => void;
   onIrACuenta: () => void;
+  onAyuda: () => void;
   onGuardar: (oportunidadId: string, t: Trabajo) => void;
   onPedirApoyo: (p: NuevoPedido) => Promise<void>;
 }
@@ -26,7 +27,7 @@ interface Props {
 const ESTADO_PEDIDO = { nuevo: 'Enviado', en_curso: 'Akãhatã lo está viendo', cerrado: 'Cerrado' } as const;
 
 export default function MiOrganizacionView({
-  sesion, oportunidades, participaciones, pedidos, personas, solicitudes, onResponder, onNombrarResponsable, onAbrir, onIrACuenta, onGuardar, onPedirApoyo,
+  sesion, oportunidades, participaciones, pedidos, personas, solicitudes, onResponder, onNombrarResponsable, onAbrir, onIrACuenta, onAyuda, onGuardar, onPedirApoyo,
 }: Props) {
   const org = sesion.organizacion;
   const [pidiendo, setPidiendo] = useState<string | null>(null); // id de oportunidad, o '' para un pedido general
@@ -41,11 +42,38 @@ export default function MiOrganizacionView({
       </div>
     );
   }
+  if (!org && sesion.solicitud) {
+    return (
+      <div className="flex flex-col gap-4">
+        <p className="m-0 rounded-lg bg-naranja-light p-3.5 text-sm text-naranja-dark">
+          <b>{t('Pediste sumarte a {org}.', { org: sesion.solicitud.nombre })}</b>{' '}
+          {t('Cuando te acepte una responsable de esa organización (o el equipo de Akãhatã), acá vas a ver su trabajo.')}
+        </p>
+        <button type="button" className="self-start text-sm font-bold text-ink-soft underline" onClick={onAyuda}>{t('¿Cómo funciona el registro?')}</button>
+      </div>
+    );
+  }
+  if (!org && sesion.independiente === 'pendiente') {
+    return (
+      <div className="flex flex-col gap-4">
+        <p className="m-0 rounded-lg bg-naranja-light p-3.5 text-sm text-naranja-dark">
+          <b>{t('Pediste entrar a la red como persona independiente.')}</b>{' '}
+          {t('Esta sección es para las organizaciones. Si después entrás a una, pedí sumarte desde tu cuenta.')}
+        </p>
+        <button type="button" className="self-start text-sm font-bold text-ink-soft underline" onClick={onAyuda}>{t('¿Cómo funciona el registro?')}</button>
+      </div>
+    );
+  }
   if (!org) {
     return (
       <div className="flex flex-col gap-4">
-        <p className="m-0 text-sm text-ink-soft">{t('Todavía no registraste tu organización.')}</p>
-        <Boton onClick={onIrACuenta}>{t('Registrar mi organización')}</Boton>
+        <div className="flex flex-col gap-2 rounded-lg border border-naranja bg-naranja-light/40 p-3.5 text-sm">
+          <b className="text-base text-rosa">{t('Te falta un paso para terminar tu registro')}</b>
+          <span>{t('Ya creaste tu cuenta, pero todavía no elegiste tu organización. Hasta que lo hagas, esta sección queda vacía y no aparecés en la red.')}</span>
+          <span>{t('En tu cuenta elegí una opción: tu organización “Ya está en la red”, “Registrar una nueva” o “Sin organización”.')}</span>
+        </div>
+        <Boton onClick={onIrACuenta}>{t('Completar mi registro')}</Boton>
+        <button type="button" className="self-start text-sm font-bold text-ink-soft underline" onClick={onAyuda}>{t('¿Cómo funciona el registro?')}</button>
       </div>
     );
   }

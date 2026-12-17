@@ -109,6 +109,7 @@ export default function CuentaView({
         <CambiarContrasena />
         {sesion.rol === 'revisora' && <EquipoAkahata />}
         <SumarmeAUnaOrganizacion organizaciones={organizaciones} onPedirUnirme={onPedirUnirme} />
+        <a href="#ayuda" className="self-start text-sm font-bold text-rosa underline">{t('Ayuda y preguntas frecuentes')}</a>
         {!modoEjemplo && <Boton variante="borde" onClick={onSalir}>{t('Salir')}</Boton>}
         <DarmeDeBaja tieneOrganizacion={false} independiente onListo={onDadaDeBaja} />
       </div>
@@ -179,6 +180,7 @@ export default function CuentaView({
       </div>
       <CambiarContrasena />
       {sesion.rol === 'revisora' && <EquipoAkahata />}
+      <a href="#ayuda" className="self-start text-sm font-bold text-rosa underline">{t('Ayuda y preguntas frecuentes')}</a>
       {!modoEjemplo && <Boton variante="borde" onClick={onSalir}>{t('Salir')}</Boton>}
       <DarmeDeBaja tieneOrganizacion onListo={onDadaDeBaja} />
       <SelloAkahata />
@@ -604,6 +606,7 @@ export function Ingreso({ modoEjemplo }: { modoEjemplo: boolean }) {
         {(modo === 'olvide' || modo === 'enlace') && (
           <button type="button" className="text-ink-soft underline" onClick={() => cambiarModo('entrar')}>{t('Volver a entrar con contraseña')}</button>
         )}
+        <a href="#ayuda" className="text-ink-soft underline">{t('¿Cómo me registro? Ayuda y preguntas frecuentes')}</a>
       </div>
       <p className="m-0 text-xs text-ink-soft">
         {t('Solo guardamos tu correo para que puedas entrar. Nunca se muestra en la app.')}
@@ -680,7 +683,7 @@ function SinOrganizacion({
   return (
     <div className="flex flex-col gap-4">
       <p className="m-0 text-sm text-ink-soft">
-        {t('Hola,')} <b className="text-ink">{email}</b>. {t('¿Tu organización ya está en la red?')}
+        {t('Hola,')} <b className="text-ink">{email}</b>. {t('Para terminar tu registro, elegí una opción. ¿Tu organización ya está en la red?')}
       </p>
       <div className="grid grid-cols-3 rounded-lg bg-panel p-1" role="tablist">
         {(['unirme', 'nueva', 'independiente'] as const).map((m) => (
@@ -717,6 +720,7 @@ function SinOrganizacion({
       ) : (
         <AltaIndependiente perfil={perfil} onPedir={onIndependiente} onSalir={onSalir} />
       )}
+      <a href="#ayuda" className="self-start text-sm text-ink-soft underline">{t('¿Dudas? Ayuda y preguntas frecuentes')}</a>
     </div>
   );
 }
