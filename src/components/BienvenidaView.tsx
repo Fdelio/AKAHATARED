@@ -1,6 +1,6 @@
 import { SelloAkahata } from './ui';
 import { t } from '../lib/idioma';
-import { CalendarDays, MessagesSquare, Network, Newspaper, PenLine } from 'lucide-react';
+import { CalendarDays, ChevronDown, MessagesSquare, Network, Newspaper, PenLine } from 'lucide-react';
 import { Ingreso } from './CuentaView';
 
 interface Props {
@@ -26,6 +26,7 @@ const QUE_HAY = [
     Icono: Network,
     titulo: 'La red',
     texto: 'Organizaciones de América Latina, en qué están trabajando y qué informes y contribuciones enviaron. Cada organización decide qué muestra.',
+    masInfo: true,
   },
   {
     Icono: PenLine,
@@ -39,9 +40,22 @@ const QUE_HAY = [
   },
 ];
 
+const PARA_QUIEN = [
+  'Es para quienes trabajan, o quieren trabajar, por los derechos humanos en América Latina: organizaciones de la sociedad civil, movimientos sociales, sindicales y comunitarios, redes y plataformas, colectivos, activistas, profesionales del derecho, personas del mundo académico y científico.',
+  'No hace falta tener experiencia en incidencia internacional ni pertenecer a una organización. Este espacio también está pensado para quienes quieren aprender cómo funcionan estos mecanismos y comenzar a involucrarse activamente en los espacios de promoción y defensa de los derechos humanos.',
+  'Su propósito es que nadie llegue en soledad a los espacios internacionales donde se debaten, construyen y defienden los derechos humanos: que puedas informarte, preparar tus informes y contribuciones, y encontrar con quién articular.',
+];
+
+const EJEMPLOS_RED = [
+  'Si tu comunidad defiende su territorio y querés llevar el caso a la CIDH, ya sea con un pedido de audiencia o presentando información, encontrá a quienes ya lo hicieron o están preparando un pedido similar.',
+  'Si tu sindicato o colectivo de trabajadorxs enfrenta precarización, conocé quién más está llevando estos temas a instancias como la OIT o al Comité de Derechos Económicos, Sociales y Culturales de ONU, sumá fuerzas para luchar de manera conjunta.',
+  'Si investigás o producís datos sobre una situación en tu país y querés que lleguen a mecanismos internacionales, sumate a quienes preparan informes y contribuciones, y aportá a la defensa y exigencia de derechos.',
+  'Si es la primera vez que te acercás a estos espacios, encontrá a alguien que ya los transitó y quiera acompañarte.',
+];
+
 const PASOS = [
   'Creá tu cuenta con tu correo y una contraseña (la primera vez confirmás el correo).',
-  'Registrá tu organización, o sumate a la tuya si ya está en la red.',
+  'Registrá tu organización, sumate a la tuya si ya está en la red, o pedí entrar como persona independiente.',
   'El equipo de Akãhatã la aprueba y ya podés participar.',
 ];
 
@@ -67,7 +81,7 @@ export default function BienvenidaView({ modoEjemplo, onVerOportunidades, enLaAp
           <h1 className="m-0 text-[30px] font-black leading-[1.05]">{t('Sonar de Incidencia Internacional')}</h1>
         </div>
         <p className="m-0 text-[15px] font-semibold leading-snug text-white/85">
-          {t('Para que las organizaciones de América Latina lleven sus agendas a la ONU, la OEA y el Mercosur en todos los temas y no vayan solas.')}
+          {t('Una plataforma abierta de Akãhatã para seguir lo que pasa en los espacios multilaterales de derechos humanos, como la ONU, la OEA y el Mercosur, y para encontrar cómo participar en ellos.')}
         </p>
         {enLaApp ? (
           <div className="mt-6 flex flex-wrap gap-2.5">
@@ -97,6 +111,13 @@ export default function BienvenidaView({ modoEjemplo, onVerOportunidades, enLaAp
       </section>
 
       <main className="flex flex-col gap-6 px-6 pt-6 pb-8">
+        <section className="flex flex-col gap-2">
+          <h2 className="m-0 text-[13px] font-extrabold uppercase tracking-wider text-naranja-dark">{t('¿A quiénes está dirigido?')}</h2>
+          {PARA_QUIEN.map((p) => (
+            <p key={p} className="m-0 text-sm leading-relaxed">{t(p)}</p>
+          ))}
+        </section>
+
         <div className="rounded-lg border-2 border-naranja px-4 py-3 text-sm">
           <b className="text-naranja-dark">{t('Tu agenda también cabe en otros espacios.')}</b>{' '}
           {t('Ambiente, desarrollo, economía o migración se discuten en estos mecanismos. Una mirada feminista y de diversidad cambia esos debates.')}
@@ -104,7 +125,7 @@ export default function BienvenidaView({ modoEjemplo, onVerOportunidades, enLaAp
 
         <section className="flex flex-col gap-4">
           <h2 className="m-0 text-[13px] font-extrabold uppercase tracking-wider text-naranja-dark">{t('Qué encontrás')}</h2>
-          {QUE_HAY.map(({ Icono, titulo, texto }) => (
+          {QUE_HAY.map(({ Icono, titulo, texto, masInfo }) => (
             <div key={titulo} className="flex gap-3">
               <div className="grid size-10 flex-none place-items-center rounded-full bg-magenta-light text-rosa">
                 <Icono size={20} />
@@ -112,9 +133,36 @@ export default function BienvenidaView({ modoEjemplo, onVerOportunidades, enLaAp
               <div>
                 <b className="block text-rosa">{t(titulo)}</b>
                 <span className="text-sm text-ink-soft">{t(texto)}</span>
+                {masInfo && (
+                  <button
+                    onClick={() => document.getElementById('la-red')?.scrollIntoView({ behavior: 'smooth' })}
+                    className="mt-1 block text-sm font-bold text-rosa underline"
+                  >
+                    {t('¿Cómo funciona la Red?')}
+                  </button>
+                )}
               </div>
             </div>
           ))}
+        </section>
+
+        <section id="la-red" className="flex scroll-mt-4 flex-col gap-2 rounded-lg bg-panel p-4">
+          <h2 className="m-0 text-lg font-black text-rosa">{t('¿Cómo funciona la Red?')}</h2>
+          <p className="m-0 text-sm font-semibold leading-relaxed">
+            {t('¿Tu organización trabaja un tema y no sabés con quién aliarte? ¿Alguien más está en lo mismo en otro país? ¿Querés sumarte a un informe conjunto en vez de empezar de cero? En la Red lo averiguarás.')}
+          </p>
+          <p className="m-0 text-sm leading-relaxed">
+            {t('La Red es el espacio del Sonar para encontrarte con otras organizaciones y activistas que trabajan en los mismos temas y espacios que vos, y hacer trabajo conjunto.')}
+          </p>
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-bold text-rosa">
+              {t('En la Red, tu lucha encuentra eco. Ver ejemplos')}
+              <ChevronDown size={16} className="transition-transform group-open:rotate-180" />
+            </summary>
+            <ul className="m-0 mt-2 flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed marker:text-naranja">
+              {EJEMPLOS_RED.map((e) => <li key={e}>{t(e)}</li>)}
+            </ul>
+          </details>
         </section>
 
         {!enLaApp && (<>
