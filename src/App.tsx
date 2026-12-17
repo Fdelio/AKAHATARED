@@ -17,6 +17,7 @@ import ChatView from './components/ChatView';
 import PrivadosView from './components/PrivadosView';
 import { NuevaContrasena } from './components/CuentaView';
 import BienvenidaView from './components/BienvenidaView';
+import AyudaView from './components/AyudaView';
 import NoticiasView, { NotaView } from './components/NoticiasView';
 import { repartirFotos } from './components/PortadaNoticia';
 import NotaForm from './components/NotaForm';
@@ -43,9 +44,10 @@ const TITULOS: Record<Pantalla, [string, string]> = {
   revision: ['Revisión de Akãhatã', 'Lo que espera aprobación'],
   cuenta: ['Tu cuenta', 'Tu organización en la red'],
   cargar: ['Cargar oportunidad', 'Se suma al sonar de incidencia'],
+  ayuda: ['Ayuda', 'Cómo registrarte y usar la app'],
 };
 
-const RUTAS: Pantalla[] = ['inicio', 'noticias', 'radar', 'red', 'chat', 'mias', 'revision', 'cuenta', 'cargar'];
+const RUTAS: Pantalla[] = ['inicio', 'noticias', 'radar', 'red', 'chat', 'mias', 'revision', 'cuenta', 'cargar', 'ayuda'];
 
 /** La ruta vive en el hash (#radar, #op-<id>, #red…) para que los links se puedan compartir. */
 function leerRuta(): {
@@ -84,7 +86,7 @@ export default function App() {
   /** Ya se sabe si hay alguien que ingresó (para no mostrar la portada un instante de más). */
   const [listo, setListo] = useState(false);
   /** Mira las oportunidades sin registrarse. Un enlace compartido a una oportunidad entra directo. */
-  const [visitante, setVisitante] = useState(() => /^#(op-|nota-|radar$|noticias$)/.test(window.location.hash));
+  const [visitante, setVisitante] = useState(() => /^#(op-|nota-|radar$|noticias$|ayuda$)/.test(window.location.hash));
   const [noticias, setNoticias] = useState<Noticia[]>([]);
   const [noticiasPendientes, setNoticiasPendientes] = useState<Noticia[]>([]);
   const [comentarios, setComentarios] = useState<Record<string, number>>({});
@@ -192,6 +194,8 @@ export default function App() {
   /** Persona independiente aprobada por Akãhatã (sin organización). */
   const independiente = !sesion?.organizacion && sesion?.independiente === 'aprobada';
   const enLaRed = !!miOrg || independiente;
+  /** Creó la cuenta pero no eligió organización ni pidió entrar como independiente: nadie la ve. */
+  const faltaRegistro = !!sesion && !modoEjemplo && !sesion.organizacion && !sesion.solicitud && !sesion.independiente && sesion.rol !== 'revisora';
 
   // Prueba del inglés: por ahora solo las administradoras ven el selector de idioma.
   // El resto ve la app en castellano (sin borrar la elección guardada en el dispositivo).
@@ -326,7 +330,7 @@ export default function App() {
   }
 
   // Quien no ingresó ve la portada con el ingreso. (#bienvenida la muestra igual, para revisarla.)
-  if ((!sesion && (!visitante || ruta.pantalla === 'inicio')) || window.location.hash === '#bienvenida') {
+  if ((!sesion && ((!visitante && ruta.pantalla !== 'ayuda') || ruta.pantalla === 'inicio')) || window.location.hash === '#bienvenida') {
     return (
       <BienvenidaView
         modoEjemplo={modoEjemplo}
@@ -388,7 +392,26 @@ export default function App() {
       </div>
 
       <main className="flex-1 px-5 pt-4 pb-6">
-        {error && <p className="rounded bg-magenta-light p-3 text-sm text-rosa">{error}</p>}
+        {error && (
+          <p className="mt-0 flex flex-wrap items-center gap-2 rounded bg-magenta-light p-3 text-sm text-rosa">
+            {error}
+            <button className="font-bold underline" onClick={() => cargar()}>{t('Reintentar')}</button>
+          </p>
+        )}
+        {faltaRegistro && ruta.pantalla !== 'cuenta' && ruta.pantalla !== 'ayuda' && ruta.pantalla !== 'mias' && (
+          <div className="mb-4 flex flex-col gap-2 rounded-lg border border-naranja bg-naranja-light/40 p-3.5 text-sm">
+            <span>
+              <b>{t('Te falta un paso para terminar tu registro.')}</b>{' '}
+              {t('Elegí tu organización (o entrá sin organización) para aparecer en la red.')}
+            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <button className="rounded bg-magenta px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-white" onClick={() => ir('cuenta')}>
+                {t('Completar mi registro')}
+              </button>
+              <button className="text-xs font-bold text-ink-soft underline" onClick={() => ir('ayuda')}>{t('¿Cómo funciona?')}</button>
+            </div>
+          </div>
+        )}
         {notaAbierta ? (
           <NotaView
             key={notaAbierta.id}
@@ -402,6 +425,8 @@ export default function App() {
             onIngresar={() => ir('cuenta')}
             onAviso={setAviso}
           />
+        ) : ruta.pantalla === 'ayuda' ? (
+          <AyudaView onIrACuenta={() => ir('cuenta')} />
         ) : ruta.pantalla === 'noticias' ? (
           <NoticiasView noticias={noticias} comentarios={comentarios} onAbrir={(id) => ir('nota-' + id)} />
         ) : abierta ? (
@@ -555,6 +580,7 @@ export default function App() {
             pedidos={pedidos.filter((p) => p.organizacion_id === sesion?.organizacion?.id)}
             onAbrir={(id) => ir('op-' + id)}
             onIrACuenta={() => ir('cuenta')}
+            onAyuda={() => ir('ayuda')}
             onGuardar={(id, t) => miOrg && ejecutar(() => datos.guardarTrabajo(id, miOrg, t), 'Guardado')}
             onPedirApoyo={pedirApoyo}
             personas={personas}
